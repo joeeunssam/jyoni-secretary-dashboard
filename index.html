@@ -37,10 +37,302 @@
       padding-bottom: calc(32px + env(safe-area-inset-bottom));
     }
 
-    .container {
-      max-width: 1240px;
+    /* App Shell with Left Control Sidebar */
+    .app-shell {
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 14px 14px 24px;
+      padding: 14px 14px 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 960px) {
+      .app-shell {
+        grid-template-columns: 230px minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    .left-control-nav {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 960px) {
+      .left-control-nav {
+        position: sticky;
+        top: 14px;
+      }
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--gold);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .nav-brand-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .nav-brand-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    @media (min-width: 960px) {
+      .nav-menu {
+        flex-direction: column;
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: #fff6e5;
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .nav-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 10px 0;
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .nav-divider { display: block; }
+    }
+
+    .nav-quick-title {
+      display: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    @media (min-width: 960px) {
+      .nav-quick-title { display: block; }
+    }
+
+    .container {
+      min-width: 0;
+    }
+
+    /* Top Visual Routine Chart */
+    .routine-chart-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(72, 52, 28, 0.06);
+    }
+
+    .routine-chart-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .routine-ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .routine-nodes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px;
+    }
+
+    .routine-node {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .routine-node.is-checked {
+      background: rgba(45, 134, 83, 0.11);
+      border-color: var(--green);
+    }
+
+    .routine-node-time {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .routine-node-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .routine-node.is-checked .routine-node-name {
+      text-decoration: line-through;
+      color: var(--green);
+    }
+
+    /* Visual Calendar Grid */
+    .cal-header-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .cal-cell {
+      min-width: 0;
+      min-height: 54px;
+      padding: 5px 4px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid rgba(181, 137, 68, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      overflow: hidden;
+    }
+
+    .cal-cell.is-empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .cal-cell.is-today {
+      background: #fff6e5;
+      border: 1.5px solid var(--gold);
+    }
+
+    .cal-day-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+    }
+
+    .cal-day {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .cal-cell.is-today .cal-day {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .cal-today-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .cal-ev {
+      display: block;
+      width: 100%;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 2px 3px;
+      border-radius: 4px;
+      background: var(--gold);
+      color: #ffffff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .notion-sync-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff7ea;
+      border: 1px dashed var(--gold);
+      font-size: 12px;
+      color: #4f4235;
     }
 
     /* Executive Office Hero Scene */
@@ -624,9 +916,39 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="app-shell">
+    <!-- Left Global Control Menu -->
+    <aside class="left-control-nav" aria-label="전체 컨트롤 메뉴">
+      <div class="nav-brand">
+        <div class="nav-brand-badge">ㅈ</div>
+        <div>
+          <div class="nav-brand-title">죠니 비서실</div>
+          <div class="nav-brand-sub">조은쌤 컨트롤 센터</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#sec-office" class="nav-item active">🏢 집무실 · 비서실</a>
+        <a href="#sec-routine" class="nav-item">⏰ 매일 루틴 차트</a>
+        <a href="#sec-tasks" class="nav-item">📋 진행 · 대기 안건</a>
+        <a href="#sec-gmail" class="nav-item">📧 Gmail 체크</a>
+        <a href="#sec-calendar" class="nav-item">📅 12월 캘린더</a>
+        <a href="#sec-archive" class="nav-item">📌 브리핑 · 자료함</a>
+        <a href="#sec-notion" class="nav-item">🗂️ 노션 바로가기</a>
+      </nav>
+
+      <div class="nav-divider"></div>
+      <div class="nav-quick-title">빠른 지시</div>
+      <nav class="nav-menu">
+        <a href="prompt:오늘 내 지메일(krasibayapj@gmail.com) 새 메일 확인해 줘." class="nav-item">✉️ 새 메일 확인</a>
+        <a href="prompt:대시보드에서 체크한 완료 항목 노션에 저장해 줘." class="nav-item">💾 노션 저장</a>
+        <a href="prompt:지금 영어 회화 전화 걸어 줘." class="nav-item">📞 영어 전화</a>
+      </nav>
+    </aside>
+
+    <div class="container">
     <!-- Executive Office + Secretary Room -->
-    <section class="office-hero">
+    <section class="office-hero" id="sec-office">
       <div class="office-scene">
         <img src="office-bg.png" alt="조은님 집무실과 비서실" class="office-bg" />
         <div class="office-overlay"></div>
@@ -739,9 +1061,79 @@
 
       <div class="secretary-brief-bar">
         <div class="speech-text" id="speechBox">
-          <strong>수석 비서 죠니:</strong> 조은님, 오늘 캘린더 일정은 비어 있어요! 칠순잔치 예약이랑 전세 조건만 정해 주시면 바로 움직일게요.
+          <strong>수석 비서 죠니:</strong> 조은쌤, 오늘 캘린더 일정은 비어 있어요! 체크하신 항목은 목록에서 바로 정리되고 노션 저장 버튼으로 한 번에 기록할 수 있어요.
         </div>
-        <a href="prompt:죠니 비서실 대시보드 보고 연락했어요. 오늘 이어서 진행할 일 정해 줄게요." class="quick-ask">비서실에 지시하기</a>
+        <a href="prompt:죠니 비서실 대시보드 보고 연락했어요. 체크한 항목 노션에 저장해 줘." class="quick-ask">노션에 저장하기</a>
+      </div>
+    </section>
+
+    <!-- Top Visual Routine Chart -->
+    <section class="routine-chart-panel" id="sec-routine">
+      <div class="routine-chart-top">
+        <div class="routine-ring-wrap">
+          <svg width="48" height="48" viewBox="0 0 48 48" aria-label="루틴 달성률">
+            <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(181,137,68,0.18)" stroke-width="5"></circle>
+            <circle id="routineRing" cx="24" cy="24" r="19" fill="none" stroke="#2d8653" stroke-width="5" stroke-linecap="round"
+              stroke-dasharray="119.38" stroke-dashoffset="119.38" transform="rotate(-90 24 24)"></circle>
+            <text id="routinePct" x="24" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#241c15">0%</text>
+          </svg>
+          <div>
+            <h2 class="panel-title" style="margin:0;">⏰ 매일 비서실 루틴 달성 차트</h2>
+            <div style="font-size:12px;color:var(--text-muted);" id="routineSummaryText">오늘 7개 루틴 중 0개 완료 · 누르면 바로 체크돼요</div>
+          </div>
+        </div>
+        <span class="routine-pill" id="routineBadge">가동중</span>
+      </div>
+      <div class="routine-nodes" id="routineList">
+        <label class="routine-node">
+          <input type="checkbox" class="task-check routine-check" id="routine_0530" />
+          <div>
+            <div class="routine-node-time">05:30</div>
+            <div class="routine-node-name">모닝콜·브리핑</div>
+          </div>
+        </label>
+        <label class="routine-node">
+          <input type="checkbox" class="task-check routine-check" id="routine_0700" />
+          <div>
+            <div class="routine-node-time">07:00</div>
+            <div class="routine-node-name">영어 10문장</div>
+          </div>
+        </label>
+        <label class="routine-node">
+          <input type="checkbox" class="task-check routine-check" id="routine_1230" />
+          <div>
+            <div class="routine-node-time">12:30</div>
+            <div class="routine-node-name">점심·오후체크</div>
+          </div>
+        </label>
+        <label class="routine-node">
+          <input type="checkbox" class="task-check routine-check" id="routine_1700" />
+          <div>
+            <div class="routine-node-time">17:00</div>
+            <div class="routine-node-name">SNS 글감체크</div>
+          </div>
+        </label>
+        <label class="routine-node">
+          <input type="checkbox" class="task-check routine-check" id="routine_1900" />
+          <div>
+            <div class="routine-node-time">19:00</div>
+            <div class="routine-node-name">둥이 케어</div>
+          </div>
+        </label>
+        <label class="routine-node">
+          <input type="checkbox" class="task-check routine-check" id="routine_2000" />
+          <div>
+            <div class="routine-node-time">20:00</div>
+            <div class="routine-node-name">매일 금주</div>
+          </div>
+        </label>
+        <label class="routine-node">
+          <input type="checkbox" class="task-check routine-check" id="routine_2100" />
+          <div>
+            <div class="routine-node-time">21:00</div>
+            <div class="routine-node-name">운동·청소·독서</div>
+          </div>
+        </label>
       </div>
     </section>
 
@@ -772,7 +1164,7 @@
           </div>
         </section>
 
-        <section class="panel">
+        <section class="panel" id="sec-tasks">
         <div class="panel-head">
           <h2 class="panel-title">📋 진행 중 &amp; 앞으로 할 일</h2>
           <div class="filter-tabs" role="tablist">
@@ -973,7 +1365,7 @@
         </section>
 
         <!-- Live Conversation & Briefing Archive (PC Sync) -->
-        <section class="panel">
+        <section class="panel" id="sec-archive">
           <div class="panel-head">
             <h2 class="panel-title">📌 비서실 최근 브리핑 &amp; 자료함 (PC 연동)</h2>
             <span style="font-size:11px;color:var(--text-muted);font-weight:600;">최근 반영: 12/2 16:05</span>
@@ -1037,7 +1429,7 @@
         </section>
 
         <!-- Visual Calendar (Dec 2026) -->
-        <section class="panel">
+        <section class="panel" id="sec-calendar">
           <div class="panel-head">
             <h2 class="panel-title">📅 2026년 12월 캘린더</h2>
           </div>
@@ -1047,18 +1439,18 @@
           <div class="cal-grid">
             <div class="cal-cell is-empty"></div>
             <div class="cal-cell is-empty"></div>
-            <div class="cal-cell"><span class="cal-day">1</span><span class="cal-ev">이든에듀</span></div>
-            <div class="cal-cell is-today"><span class="cal-day">2 오늘</span></div>
-            <div class="cal-cell"><span class="cal-day">3</span><span class="cal-ev">캔바초보</span></div>
-            <div class="cal-cell"><span class="cal-day">4</span><span class="cal-ev">미리캔버스</span></div>
-            <div class="cal-cell"><span class="cal-day">5</span></div>
-            <div class="cal-cell"><span class="cal-day">6</span></div>
-            <div class="cal-cell"><span class="cal-day">7</span></div>
-            <div class="cal-cell"><span class="cal-day">8</span><span class="cal-ev">모멘토스</span></div>
-            <div class="cal-cell"><span class="cal-day">9</span></div>
-            <div class="cal-cell"><span class="cal-day">10</span></div>
-            <div class="cal-cell"><span class="cal-day">11</span></div>
-            <div class="cal-cell"><span class="cal-day">12</span></div>
+            <div class="cal-cell"><div class="cal-day-row"><span class="cal-day">1</span></div><span class="cal-ev">이든에듀</span></div>
+            <div class="cal-cell is-today"><div class="cal-day-row"><span class="cal-day">2</span><span class="cal-today-dot"></span></div><span class="cal-ev">오늘</span></div>
+            <div class="cal-cell"><div class="cal-day-row"><span class="cal-day">3</span></div><span class="cal-ev">캔바초보</span></div>
+            <div class="cal-cell"><div class="cal-day-row"><span class="cal-day">4</span></div><span class="cal-ev">미리캔버스</span></div>
+            <div class="cal-cell"><div class="cal-day-row"><span class="cal-day">5</span></div></div>
+            <div class="cal-cell"><div class="cal-day-row"><span class="cal-day">6</span></div></div>
+            <div class="cal-cell"><div class="cal-day-row"><span class="cal-day">7</span></div></div>
+            <div class="cal-cell"><div class="cal-day-row"><span class="cal-day">8</span></div><span class="cal-ev">모멘토스</span></div>
+            <div class="cal-cell"><div class="cal-day-row"><span class="cal-day">9</span></div></div>
+            <div class="cal-cell"><div class="cal-day-row"><span class="cal-day">10</span></div></div>
+            <div class="cal-cell"><div class="cal-day-row"><span class="cal-day">11</span></div></div>
+            <div class="cal-cell"><div class="cal-day-row"><span class="cal-day">12</span></div></div>
           </div>
           <div class="sched-list">
             <div class="sched-row">
@@ -1079,8 +1471,43 @@
           </div>
         </section>
 
+        <!-- Gmail Check Panel -->
+        <section class="panel" id="sec-gmail">
+          <div class="panel-head">
+            <h2 class="panel-title">📧 내 Gmail 체크 공간</h2>
+            <span class="badge badge-done">연결됨</span>
+          </div>
+          <p class="task-desc" style="margin-bottom:10px;">
+            <strong>krasibayapj@gmail.com</strong> · 현재 권한 설정상 조은쌤이 요청하실 때만 메일함을 열어 확인해요. 아래 버튼 누르시면 바로 읽고 여기에 요약해 올려 둡니다.
+          </p>
+          <div class="task-list">
+            <label class="task-item" style="cursor:pointer;">
+              <div class="task-top">
+                <input type="checkbox" class="task-check" id="gmail_chk_today" />
+                <div class="task-body">
+                  <div class="task-title">오늘 온 중요 · 안 읽은 메일 확인</div>
+                  <div class="task-actions" style="margin-top:6px;">
+                    <a href="prompt:오늘 내 지메일(krasibayapj@gmail.com) 안 읽은 중요 메일 확인해서 대시보드에 올려 줘." class="action-link">지금 메일 확인 →</a>
+                  </div>
+                </div>
+              </div>
+            </label>
+            <label class="task-item" style="cursor:pointer;">
+              <div class="task-top">
+                <input type="checkbox" class="task-check" id="gmail_chk_work" />
+                <div class="task-body">
+                  <div class="task-title">강의 섭외 · 채용 · 지원사업 회신 메일만 추리기</div>
+                  <div class="task-actions" style="margin-top:6px;">
+                    <a href="prompt:지메일에서 강의 섭외나 채용, 지원사업 관련 메일만 찾아서 정리해 줘." class="action-link">강의·채용 메일 찾기 →</a>
+                  </div>
+                </div>
+              </div>
+            </label>
+          </div>
+        </section>
+
         <!-- Notion & Quick Actions -->
-        <section class="panel">
+        <section class="panel" id="sec-notion">
           <div class="panel-head">
             <h2 class="panel-title">🗂️ 노션 워크스페이스 바로가기</h2>
           </div>
@@ -1100,6 +1527,7 @@
           </div>
         </section>
       </div>
+    </div>
     </div>
   </div>
 
