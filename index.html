@@ -6,21 +6,21 @@
   <title>죠니 비서실 · 업무 대시보드</title>
   <style>
     :root {
-      --bg: #0f0d0b;
-      --surface: #1a1613;
-      --surface-2: #241e19;
-      --border: rgba(212, 175, 110, 0.22);
-      --border-strong: rgba(212, 175, 110, 0.45);
-      --gold: #d4af6e;
-      --gold-soft: rgba(212, 175, 110, 0.14);
-      --text: #f5efe6;
-      --text-muted: #b5a998;
-      --pink: #f48fb1;
-      --green: #7cc495;
-      --amber: #e6b45c;
-      --blue: #7ab3e0;
+      --bg: #faf6ef;
+      --surface: #ffffff;
+      --surface-2: #f6f0e6;
+      --border: rgba(181, 137, 68, 0.24);
+      --border-strong: rgba(181, 137, 68, 0.48);
+      --gold: #a9782e;
+      --gold-soft: rgba(181, 137, 68, 0.12);
+      --text: #241c15;
+      --text-muted: #6b5d4f;
+      --pink: #e56b96;
+      --green: #2d8653;
+      --amber: #b87414;
+      --blue: #2d6da8;
       --radius: 16px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow: 0 10px 28px rgba(72, 52, 28, 0.09);
     }
 
     * {
@@ -31,14 +31,14 @@
     body {
       margin: 0;
       font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top, #1f1914 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #fffdf9 0%, var(--bg) 65%);
       color: var(--text);
       line-height: 1.5;
       padding-bottom: calc(32px + env(safe-area-inset-bottom));
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 14px 14px 24px;
     }
@@ -50,7 +50,7 @@
       overflow: hidden;
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow);
-      background: #14100d;
+      background: #f5efe6;
       margin-bottom: 16px;
     }
 
@@ -58,7 +58,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      min-height: 240px;
+      min-height: 250px;
       max-height: 430px;
       overflow: hidden;
     }
@@ -69,7 +69,7 @@
       object-fit: cover;
       object-position: center;
       display: block;
-      filter: brightness(0.88) contrast(1.04);
+      filter: brightness(1.12) contrast(0.98) saturate(1.04);
     }
 
     .office-overlay {
@@ -77,24 +77,30 @@
       inset: 0;
       background: linear-gradient(
         90deg,
-        rgba(15, 12, 9, 0.72) 0%,
-        rgba(15, 12, 9, 0.18) 46%,
-        rgba(15, 12, 9, 0.48) 100%
+        rgba(255, 250, 243, 0.78) 0%,
+        rgba(255, 250, 243, 0.25) 48%,
+        rgba(255, 250, 243, 0.42) 100%
       ),
       linear-gradient(
         180deg,
-        rgba(15, 12, 9, 0.15) 0%,
-        rgba(15, 12, 9, 0.78) 100%
+        rgba(255, 250, 243, 0.12) 0%,
+        rgba(250, 244, 234, 0.65) 100%
       );
       pointer-events: none;
     }
 
     .office-header-badge {
       position: absolute;
-      top: 14px;
-      left: 14px;
+      top: 16px;
+      left: 16px;
       z-index: 3;
-      max-width: 54%;
+      max-width: 48%;
+      background: rgba(255, 252, 247, 0.84);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px 14px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(72, 52, 28, 0.08);
     }
 
     .suite-tag {
@@ -102,53 +108,51 @@
       align-items: center;
       gap: 6px;
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--gold);
-      background: rgba(20, 16, 13, 0.78);
-      border: 1px solid var(--border-strong);
-      padding: 4px 10px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
       border-radius: 999px;
-      backdrop-filter: blur(8px);
     }
 
     .office-title {
-      margin: 8px 0 2px;
-      font-size: clamp(18px, 3vw, 26px);
-      font-weight: 700;
-      color: #fffaf2;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+      margin: 7px 0 3px;
+      font-size: clamp(17px, 2.7vw, 24px);
+      font-weight: 800;
+      color: #241c15;
     }
 
     .office-sub {
       margin: 0;
       font-size: 12px;
-      color: #dfd4c4;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+      color: #5b4d3f;
     }
 
     /* Secretary Room Glass Zone on the Right */
     .secretary-zone {
       position: absolute;
-      right: 10px;
-      bottom: 10px;
-      width: 52%;
-      min-width: 210px;
-      max-width: 440px;
-      background: rgba(18, 14, 11, 0.62);
-      border: 1px solid rgba(212, 175, 110, 0.42);
+      right: 12px;
+      bottom: 12px;
+      width: 48%;
+      min-width: 215px;
+      max-width: 430px;
+      background: rgba(255, 252, 247, 0.86);
+      border: 1px solid var(--border-strong);
       border-radius: 14px;
       padding: 8px 10px 6px;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(72, 52, 28, 0.1);
       z-index: 4;
     }
 
     .zone-label {
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--gold);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
@@ -163,7 +167,7 @@
     }
 
     .cast-btn {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(246, 240, 230, 0.72);
       border: 1px solid transparent;
       border-radius: 10px;
       padding: 6px 4px 4px;
@@ -177,7 +181,7 @@
 
     .cast-btn:hover,
     .cast-btn.active {
-      background: rgba(212, 175, 110, 0.16);
+      background: rgba(212, 175, 110, 0.22);
       border-color: var(--gold);
       transform: translateY(-2px);
     }
@@ -192,7 +196,7 @@
       font-size: 11px;
       font-weight: 700;
       margin-top: 2px;
-      color: #fff6e8;
+      color: #241c15;
     }
 
     .cast-role {
@@ -223,13 +227,13 @@
       justify-content: space-between;
       gap: 10px;
       padding: 12px 16px;
-      background: linear-gradient(90deg, rgba(212, 175, 110, 0.12), rgba(26, 22, 19, 0.95));
+      background: linear-gradient(90deg, rgba(212, 175, 110, 0.16), #ffffff);
       border-top: 1px solid var(--border);
     }
 
     .speech-text {
       font-size: 13px;
-      color: #f4eadc;
+      color: #2d231a;
       flex: 1 1 240px;
     }
 
@@ -241,25 +245,45 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       background: var(--gold);
-      color: #19130d;
+      color: #ffffff;
       font-size: 12px;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
     }
 
-    /* KPI Strip */
+    /* Main Left-Dashboard Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1.55fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .left-dashboard,
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* KPI Strip (inside Left Dashboard) */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
     }
 
-    @media (min-width: 720px) {
+    @media (min-width: 600px) {
       .kpi-grid {
         grid-template-columns: repeat(4, 1fr);
       }
@@ -270,6 +294,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px 14px;
+      box-shadow: 0 4px 12px rgba(72, 52, 28, 0.04);
     }
 
     .kpi-label {
@@ -280,7 +305,7 @@
 
     .kpi-value {
       font-size: 20px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--gold);
     }
 
@@ -290,26 +315,12 @@
       margin-top: 2px;
     }
 
-    /* Main Layout Grid */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 900px) {
-      .main-grid {
-        grid-template-columns: 1.45fr 1fr;
-        align-items: start;
-      }
-    }
-
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 6px 18px rgba(72, 52, 28, 0.06);
     }
 
     .panel-head {
@@ -320,13 +331,13 @@
       gap: 8px;
       margin-bottom: 12px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(212, 175, 110, 0.14);
+      border-bottom: 1px solid rgba(181, 137, 68, 0.16);
     }
 
     .panel-title {
       font-size: 15px;
-      font-weight: 700;
-      color: #fff6e8;
+      font-weight: 800;
+      color: #241c15;
       margin: 0;
     }
 
@@ -348,9 +359,9 @@
     }
 
     .filter-btn.active {
-      background: var(--gold-soft);
+      background: var(--gold);
       border-color: var(--gold);
-      color: var(--gold);
+      color: #ffffff;
     }
 
     /* Task Cards */
@@ -362,7 +373,7 @@
 
     .task-item {
       background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(181, 137, 68, 0.16);
       border-radius: 12px;
       padding: 12px;
       transition: opacity 0.2s ease, border-color 0.2s ease;
@@ -374,6 +385,7 @@
 
     .task-item.highlight {
       border-color: var(--gold);
+      background: #fff9ef;
     }
 
     .task-top {
@@ -389,7 +401,7 @@
       min-width: 20px;
       border-radius: 6px;
       border: 1.5px solid var(--gold);
-      background: transparent;
+      background: #ffffff;
       cursor: pointer;
       margin-top: 2px;
       position: relative;
@@ -406,7 +418,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #19130d;
+      color: #ffffff;
       font-size: 13px;
       font-weight: 800;
     }
@@ -431,19 +443,20 @@
       border-radius: 999px;
     }
 
-    .badge-active { background: rgba(122, 179, 224, 0.18); color: var(--blue); }
-    .badge-wait { background: rgba(230, 180, 92, 0.18); color: var(--amber); }
-    .badge-done { background: rgba(124, 196, 149, 0.18); color: var(--green); }
+    .badge-active { background: rgba(45, 109, 168, 0.12); color: var(--blue); }
+    .badge-wait { background: rgba(184, 116, 20, 0.14); color: var(--amber); }
+    .badge-done { background: rgba(45, 134, 83, 0.13); color: var(--green); }
     .badge-owner {
-      background: rgba(255, 255, 255, 0.06);
-      color: #dfd4c4;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      color: #4f4235;
       font-weight: 600;
     }
 
     .task-title {
       font-size: 14px;
       font-weight: 700;
-      color: #fffaf2;
+      color: #241c15;
       margin: 0 0 4px;
     }
 
@@ -471,18 +484,11 @@
       font-size: 11.5px;
       font-weight: 600;
       color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid rgba(212, 175, 110, 0.3);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
       padding: 4px 10px;
       border-radius: 8px;
       text-decoration: none;
-    }
-
-    /* Right Column Stack */
-    .side-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
     }
 
     /* Schedule List */
@@ -561,13 +567,13 @@
       font-size: 10px;
       padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(124, 196, 149, 0.16);
+      background: rgba(45, 134, 83, 0.13);
       color: var(--green);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .routine-pill.paused {
-      background: rgba(230, 180, 92, 0.16);
+      background: rgba(184, 116, 20, 0.14);
       color: var(--amber);
     }
 
@@ -600,16 +606,19 @@
     @media (max-width: 540px) {
       .office-scene {
         aspect-ratio: auto;
-        min-height: 290px;
+        min-height: 315px;
       }
       .office-header-badge {
-        max-width: 90%;
+        max-width: calc(100% - 24px);
+        left: 12px;
+        right: 12px;
+        top: 12px;
       }
       .secretary-zone {
-        width: calc(100% - 20px);
+        width: calc(100% - 24px);
         max-width: none;
-        left: 10px;
-        right: 10px;
+        left: 12px;
+        right: 12px;
       }
     }
   </style>
@@ -632,7 +641,7 @@
         <div class="secretary-zone">
           <div class="zone-label">
             <span>GLASS SECRETARY ROOM · 비서실</span>
-            <span style="color:#dfd4c4;font-weight:500;">누르면 담당 업무 보기</span>
+            <span style="color:#6b5d4f;font-weight:600;">누르면 담당 업무 보기</span>
           </div>
           <div class="cast-row">
             <!-- 죠니 (수석 비서) -->
@@ -736,34 +745,34 @@
       </div>
     </section>
 
-    <!-- KPI Summary -->
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">진행·대기 안건</div>
-        <div class="kpi-value" id="kpiActive">5건</div>
-        <div class="kpi-note">칠순·전세·채용·계정·캡컷</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">매일 자동 루틴</div>
-        <div class="kpi-value" id="kpiRoutine">0 / 7</div>
-        <div class="kpi-note">오늘 체크 완료 기준</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">다가오는 강의·모임</div>
-        <div class="kpi-value">3건</div>
-        <div class="kpi-note">12/3 캔바 · 12/4 미리캔버스</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">활동 지역 기준</div>
-        <div class="kpi-value" style="font-size:16px; padding-top:4px;">인천</div>
-        <div class="kpi-note">날씨·채용 연동</div>
-      </div>
-    </section>
-
-    <!-- Main Dashboard Grid -->
+    <!-- Main Dashboard Grid: Left = Dashboard (KPI + Tasks), Right = Schedule + Routines + Notion -->
     <div class="main-grid">
-      <!-- Left: Projects & Upcoming Tasks -->
-      <section class="panel">
+      <!-- Left Column: Executive Dashboard -->
+      <div class="left-dashboard">
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">진행·대기 안건</div>
+            <div class="kpi-value" id="kpiActive">10건</div>
+            <div class="kpi-note">수익·알바·부동산·성장</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">매일 자동 루틴</div>
+            <div class="kpi-value" id="kpiRoutine">0 / 7</div>
+            <div class="kpi-note">오늘 체크 완료 기준</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">다가오는 강의·모임</div>
+            <div class="kpi-value">3건</div>
+            <div class="kpi-note">12/3 캔바 · 12/4 미리캔버스</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">활동 지역 기준</div>
+            <div class="kpi-value" style="font-size:16px; padding-top:4px;">인천</div>
+            <div class="kpi-note">날씨·채용 연동</div>
+          </div>
+        </section>
+
+        <section class="panel">
         <div class="panel-head">
           <h2 class="panel-title">📋 진행 중 &amp; 앞으로 할 일</h2>
           <div class="filter-tabs" role="tablist">
@@ -957,42 +966,76 @@
             </div>
           </article>
         </div>
-      </section>
+        <div class="notion-sync-bar" id="notionSyncBar" style="display:none;">
+          <span id="notionSyncText">체크한 항목이 목록에서 정리되었어요.</span>
+          <a href="prompt:대시보드에서 체크한 완료 항목 노션에 저장해 줘." class="action-link">노션에 자동 저장 요청 →</a>
+        </div>
+        </section>
+      </div>
 
-      <!-- Right: Calendar + Daily Routines + Notion Links -->
+      <!-- Right: Visual Calendar + Today's Recommended Checkboxes + Notion Links -->
       <div class="side-stack">
-        <!-- Today's Recommended Tasks -->
+        <!-- Today's Recommended Tasks with Checkboxes -->
         <section class="panel">
           <div class="panel-head">
             <h2 class="panel-title">✨ 오늘의 비서실 추천 업무</h2>
           </div>
-          <div class="sched-list">
-            <div class="sched-row">
-              <span class="sched-date">수익·알바</span>
-              <span class="sched-name">부평구 e-배움터(오늘 12/2 접수 시작) 지원 서류 확인 + 12~2월 단기 알바 조건 정하기</span>
-            </div>
-            <div class="sched-row">
-              <span class="sched-date">부동산</span>
-              <span class="sched-name">현재 집 부동산 업로드용 사진·희망 조건 메모해 두기</span>
-            </div>
-            <div class="sched-row">
-              <span class="sched-date">성장·건강</span>
-              <span class="sched-name">책 쓰기 초안 15분 + 『휴남동 서점입니다』 읽기 + 가벼운 홈트/금주</span>
-            </div>
+          <div class="task-list" id="recList">
+            <label class="task-item" data-status="active" style="cursor:pointer;">
+              <div class="task-top">
+                <input type="checkbox" class="task-check rec-check" id="rec_done_1" />
+                <div class="task-body">
+                  <div class="task-meta"><span class="badge badge-active">수익·알바</span></div>
+                  <div class="task-title">부평구 e-배움터(12/2 접수 시작) 서류 확인 + 12~2월 단기 알바 조건 정하기</div>
+                </div>
+              </div>
+            </label>
+            <label class="task-item" data-status="active" style="cursor:pointer;">
+              <div class="task-top">
+                <input type="checkbox" class="task-check rec-check" id="rec_done_2" />
+                <div class="task-body">
+                  <div class="task-meta"><span class="badge badge-active">부동산</span></div>
+                  <div class="task-title">현재 집 부동산 업로드용 사진·희망 조건 메모해 두기</div>
+                </div>
+              </div>
+            </label>
+            <label class="task-item" data-status="active" style="cursor:pointer;">
+              <div class="task-top">
+                <input type="checkbox" class="task-check rec-check" id="rec_done_3" />
+                <div class="task-body">
+                  <div class="task-meta"><span class="badge badge-active">성장·건강</span></div>
+                  <div class="task-title">책 쓰기 초안 15분 + 『휴남동 서점입니다』 읽기 + 가벼운 홈트/금주</div>
+                </div>
+              </div>
+            </label>
           </div>
         </section>
 
-        <!-- Upcoming Schedule -->
+        <!-- Visual Calendar (Dec 2026) -->
         <section class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">📅 이번 주 · 다음 주 일정</h2>
+            <h2 class="panel-title">📅 2026년 12월 캘린더</h2>
+          </div>
+          <div class="cal-header-row">
+            <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+          </div>
+          <div class="cal-grid">
+            <div class="cal-cell is-empty"></div>
+            <div class="cal-cell is-empty"></div>
+            <div class="cal-cell"><span class="cal-day">1</span><span class="cal-ev">이든에듀</span></div>
+            <div class="cal-cell is-today"><span class="cal-day">2 오늘</span></div>
+            <div class="cal-cell"><span class="cal-day">3</span><span class="cal-ev">캔바초보</span></div>
+            <div class="cal-cell"><span class="cal-day">4</span><span class="cal-ev">미리캔버스</span></div>
+            <div class="cal-cell"><span class="cal-day">5</span></div>
+            <div class="cal-cell"><span class="cal-day">6</span></div>
+            <div class="cal-cell"><span class="cal-day">7</span></div>
+            <div class="cal-cell"><span class="cal-day">8</span><span class="cal-ev">모멘토스</span></div>
+            <div class="cal-cell"><span class="cal-day">9</span></div>
+            <div class="cal-cell"><span class="cal-day">10</span></div>
+            <div class="cal-cell"><span class="cal-day">11</span></div>
+            <div class="cal-cell"><span class="cal-day">12</span></div>
           </div>
           <div class="sched-list">
-            <div class="sched-row">
-              <span class="sched-date">오늘 12/2(수)</span>
-              <span class="sched-name">공식 일정 없음 (재충전)</span>
-              <span class="sched-time">여유</span>
-            </div>
             <div class="sched-row">
               <span class="sched-date">12/3(목)</span>
               <span class="sched-name">캔바 왕초보반</span>
@@ -1008,84 +1051,6 @@
               <span class="sched-name">[모멘토스 7기] 휴남동 서점입니다</span>
               <span class="sched-time">21:00~22:30</span>
             </div>
-          </div>
-        </section>
-
-        <!-- Daily Routines -->
-        <section class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">⏰ 매일 비서실 루틴 (까망이 챙김)</h2>
-          </div>
-          <div class="task-list" id="routineList">
-            <label class="routine-row">
-              <input type="checkbox" class="task-check routine-check" id="routine_0530" />
-              <span class="routine-time">05:30</span>
-              <div class="routine-info">
-                <div class="routine-name">모닝콜 &amp; 아침 브리핑</div>
-                <div class="routine-sub">날씨 · 일정 · 강사 채용</div>
-              </div>
-              <span class="routine-pill">가동중</span>
-            </label>
-
-            <label class="routine-row">
-              <input type="checkbox" class="task-check routine-check" id="routine_0700" />
-              <span class="routine-time">07:00</span>
-              <div class="routine-info">
-                <div class="routine-name">영어 회화 전화 &amp; 10문장</div>
-                <div class="routine-sub">06:50 다이얼로그 · 07:00 통화</div>
-              </div>
-              <span class="routine-pill paused">일시중지</span>
-            </label>
-
-            <label class="routine-row">
-              <input type="checkbox" class="task-check routine-check" id="routine_1230" />
-              <span class="routine-time">12:30</span>
-              <div class="routine-info">
-                <div class="routine-name">점심 컨디션 &amp; 오후 일정</div>
-                <div class="routine-sub">오후 일정 및 준비물 브리핑</div>
-              </div>
-              <span class="routine-pill">가동중</span>
-            </label>
-
-            <label class="routine-row">
-              <input type="checkbox" class="task-check routine-check" id="routine_1700" />
-              <span class="routine-time">17:00</span>
-              <div class="routine-info">
-                <div class="routine-name">SNS 강사 섭외 글감 체크</div>
-                <div class="routine-sub">인스타·블로그·쇼츠 → 노션 기록</div>
-              </div>
-              <span class="routine-pill">가동중</span>
-            </label>
-
-            <label class="routine-row">
-              <input type="checkbox" class="task-check routine-check" id="routine_1900" />
-              <span class="routine-time">19:00</span>
-              <div class="routine-info">
-                <div class="routine-name">둥이 케어 체크</div>
-                <div class="routine-sub">저녁 식사 · 숙제 · 준비물</div>
-              </div>
-              <span class="routine-pill">가동중</span>
-            </label>
-
-            <label class="routine-row">
-              <input type="checkbox" class="task-check routine-check" id="routine_2000" />
-              <span class="routine-time">20:00</span>
-              <div class="routine-info">
-                <div class="routine-name">매일 금주 도우미</div>
-                <div class="routine-sub">저녁 유혹 방어 응원</div>
-              </div>
-              <span class="routine-pill">가동중</span>
-            </label>
-
-            <label class="routine-row">
-              <input type="checkbox" class="task-check routine-check" id="routine_2100" />
-              <span class="routine-time">21:00</span>
-              <div class="routine-info">
-                <div class="routine-name">저녁 루틴 통합 체크</div>
-                <div class="routine-sub">운동·청소·독서·SNS → 노션 저장</div>
-              </div>
-              <span class="routine-pill">가동중</span>
-            </label>
           </div>
         </section>
 
