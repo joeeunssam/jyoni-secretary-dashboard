@@ -934,6 +934,7 @@
         <a href="#sec-gmail" class="nav-item">📧 Gmail 체크</a>
         <a href="#sec-calendar" class="nav-item">📅 12월 캘린더</a>
         <a href="#sec-archive" class="nav-item">📌 브리핑 · 자료함</a>
+        <a href="#sec-bookmarks" class="nav-item">🔗 자주 가는 사이트</a>
         <a href="#sec-notion" class="nav-item">🗂️ 노션 바로가기</a>
       </nav>
 
@@ -985,7 +986,7 @@
                 <circle cx="50" cy="40" r="2" fill="#f06292" opacity="0.55"/>
                 <path d="M37 41 Q40 44 43 41" fill="none" stroke="#2a191e" stroke-width="1.6" stroke-linecap="round"/>
               </svg>
-              <span class="cast-name">죠니 (ㅈ)</span>
+              <span class="cast-name">죠니</span>
               <span class="cast-role">수석 비서</span>
             </button>
 
@@ -1506,6 +1507,27 @@
           </div>
         </section>
 
+        <!-- Custom Favorite Sites Panel -->
+        <section class="panel" id="sec-bookmarks">
+          <div class="panel-head">
+            <h2 class="panel-title">🔗 자주 가는 사이트 바로가기</h2>
+          </div>
+          <div id="bookmarkList" class="link-grid" style="margin-bottom:10px;"></div>
+          <form id="bookmarkForm" style="display:flex;flex-direction:column;gap:6px;">
+            <input id="bmName" type="text" placeholder="사이트 이름 (예: 에이블런, 캔바)" required
+              style="padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);font-size:12.5px;color:var(--text);" />
+            <div style="display:flex;gap:6px;">
+              <input id="bmUrl" type="text" placeholder="https://..." required
+                style="flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);font-size:12.5px;color:var(--text);" />
+              <button type="submit"
+                style="padding:8px 12px;border-radius:8px;border:none;background:var(--gold);color:#ffffff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">+ 추가</button>
+            </div>
+          </form>
+          <p style="margin:8px 0 0;font-size:11px;color:var(--text-muted);">
+            여기에 추가하면 이 브라우저에 바로 저장돼요. PC·폰 모두에 고정하려면 채팅으로 주소를 알려 주세요!
+          </p>
+        </section>
+
         <!-- Notion & Quick Actions -->
         <section class="panel" id="sec-notion">
           <div class="panel-head">
@@ -1636,6 +1658,87 @@
       } catch (e) {}
 
       updateKPIs();
+
+      // Custom Favorite Sites (localStorage)
+      const BM_KEY = "jyoni_custom_links_v1";
+      const defaultBookmarks = [
+        { name: "📧 Gmail 열기", url: "https://mail.google.com" },
+        { name: "📅 구글 캘린더", url: "https://calendar.google.com" },
+        { name: "🎨 Canva (캔바)", url: "https://www.canva.com" },
+        { name: "🟢 네이버", url: "https://www.naver.com" }
+      ];
+
+      function loadBookmarks() {
+        try {
+          const raw = localStorage.getItem(BM_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return defaultBookmarks.slice();
+      }
+
+      function saveBookmarks(list) {
+        try {
+          localStorage.setItem(BM_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      const bmListEl = document.getElementById("bookmarkList");
+      const bmForm = document.getElementById("bookmarkForm");
+      const bmName = document.getElementById("bmName");
+      const bmUrl = document.getElementById("bmUrl");
+
+      function renderBookmarks() {
+        const list = loadBookmarks();
+        bmListEl.innerHTML = "";
+        list.forEach(function (item, idx) {
+          const row = document.createElement("div");
+          row.style.cssText = "display:flex;align-items:center;gap:6px;";
+          const link = document.createElement("a");
+          link.className = "notion-link";
+          link.style.flex = "1";
+          link.href = item.url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          const s1 = document.createElement("span");
+          s1.textContent = item.name;
+          const s2 = document.createElement("span");
+          s2.textContent = "열기 →";
+          link.appendChild(s1);
+          link.appendChild(s2);
+
+          const del = document.createElement("button");
+          del.type = "button";
+          del.textContent = "×";
+          del.title = "삭제";
+          del.style.cssText = "width:28px;height:36px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font-size:14px;cursor:pointer;flex-shrink:0;";
+          del.addEventListener("click", function () {
+            const next = loadBookmarks().filter(function (_, i) { return i !== idx; });
+            saveBookmarks(next);
+            renderBookmarks();
+          });
+
+          row.appendChild(link);
+          row.appendChild(del);
+          bmListEl.appendChild(row);
+        });
+      }
+
+      if (bmForm) {
+        bmForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = bmName.value.trim();
+          let url = bmUrl.value.trim();
+          if (!name || !url) return;
+          if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+          const next = loadBookmarks();
+          next.push({ name: name, url: url });
+          saveBookmarks(next);
+          bmName.value = "";
+          bmUrl.value = "";
+          renderBookmarks();
+        });
+        renderBookmarks();
+      }
     })();
   </script>
 </body>
