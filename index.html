@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>죠니 비서실 · 업무 대시보드</title>
+  <style>
+    :root {
+      --bg: #0f0d0b;
+      --surface: #1a1613;
+      --surface-2: #241e19;
+      --border: rgba(212, 175, 110, 0.22);
+      --border-strong: rgba(212, 175, 110, 0.45);
+      --gold: #d4af6e;
+      --gold-soft: rgba(212, 175, 110, 0.14);
+      --text: #f5efe6;
+      --text-muted: #b5a998;
+      --pink: #f48fb1;
+      --green: #7cc495;
+      --amber: #e6b45c;
+      --blue: #7ab3e0;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #1f1914 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* Executive Office Hero Scene */
+    .office-hero {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      background: #14100d;
+      margin-bottom: 16px;
+    }
+
+    .office-scene {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 240px;
+      max-height: 430px;
+      overflow: hidden;
+    }
+
+    .office-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: brightness(0.88) contrast(1.04);
+    }
+
+    .office-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(15, 12, 9, 0.72) 0%,
+        rgba(15, 12, 9, 0.18) 46%,
+        rgba(15, 12, 9, 0.48) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(15, 12, 9, 0.15) 0%,
+        rgba(15, 12, 9, 0.78) 100%
+      );
+      pointer-events: none;
+    }
+
+    .office-header-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 3;
+      max-width: 54%;
+    }
+
+    .suite-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(20, 16, 13, 0.78);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .office-title {
+      margin: 8px 0 2px;
+      font-size: clamp(18px, 3vw, 26px);
+      font-weight: 700;
+      color: #fffaf2;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .office-sub {
+      margin: 0;
+      font-size: 12px;
+      color: #dfd4c4;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Secretary Room Glass Zone on the Right */
+    .secretary-zone {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 52%;
+      min-width: 210px;
+      max-width: 440px;
+      background: rgba(18, 14, 11, 0.62);
+      border: 1px solid rgba(212, 175, 110, 0.42);
+      border-radius: 14px;
+      padding: 8px 10px 6px;
+      backdrop-filter: blur(6px);
+      z-index: 4;
+    }
+
+    .zone-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cast-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      align-items: end;
+    }
+
+    .cast-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 6px 4px 4px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .cast-btn:hover,
+    .cast-btn.active {
+      background: rgba(212, 175, 110, 0.16);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .cast-svg {
+      width: 52px;
+      height: 52px;
+      display: block;
+    }
+
+    .cast-name {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: #fff6e8;
+    }
+
+    .cast-role {
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+
+    .bob-1 { animation: floatSoft 3.2s ease-in-out infinite; }
+    .bob-2 { animation: floatSoft 3.6s ease-in-out 0.4s infinite; }
+    .bob-3 { animation: floatSoft 3.4s ease-in-out 0.8s infinite; }
+    .eye-blink { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+
+    /* Speech Bar under Hero */
+    .secretary-brief-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: linear-gradient(90deg, rgba(212, 175, 110, 0.12), rgba(26, 22, 19, 0.95));
+      border-top: 1px solid var(--border);
+    }
+
+    .speech-text {
+      font-size: 13px;
+      color: #f4eadc;
+      flex: 1 1 240px;
+    }
+
+    .speech-text strong {
+      color: var(--gold);
+    }
+
+    .quick-ask {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #19130d;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .kpi-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Main Layout Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1.45fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 175, 110, 0.14);
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff6e8;
+      margin: 0;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Task Cards */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 12px;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .task-item.is-done {
+      opacity: 0.56;
+    }
+
+    .task-item.highlight {
+      border-color: var(--gold);
+    }
+
+    .task-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .task-check {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--gold);
+      background: transparent;
+      cursor: pointer;
+      margin-top: 2px;
+      position: relative;
+    }
+
+    .task-check:checked {
+      background: var(--gold);
+    }
+
+    .task-check:checked::after {
+      content: "✓";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #19130d;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .badge-active { background: rgba(122, 179, 224, 0.18); color: var(--blue); }
+    .badge-wait { background: rgba(230, 180, 92, 0.18); color: var(--amber); }
+    .badge-done { background: rgba(124, 196, 149, 0.18); color: var(--green); }
+    .badge-owner {
+      background: rgba(255, 255, 255, 0.06);
+      color: #dfd4c4;
+      font-weight: 600;
+    }
+
+    .task-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fffaf2;
+      margin: 0 0 4px;
+    }
+
+    .task-item.is-done .task-title {
+      text-decoration: line-through;
+    }
+
+    .task-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .task-actions {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 110, 0.3);
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    /* Right Column Stack */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Schedule List */
+    .sched-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sched-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .sched-date {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .sched-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .sched-time {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Routine Checklist */
+    .routine-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--surface-2);
+      border-radius: 10px;
+    }
+
+    .routine-time {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 44px;
+    }
+
+    .routine-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .routine-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .routine-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .routine-pill {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(124, 196, 149, 0.16);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .routine-pill.paused {
+      background: rgba(230, 180, 92, 0.16);
+      color: var(--amber);
+    }
+
+    /* Notion Quick Links */
+    .link-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .notion-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .notion-link span:last-child {
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .office-scene {
+        aspect-ratio: auto;
+        min-height: 290px;
+      }
+      .office-header-badge {
+        max-width: 90%;
+      }
+      .secretary-zone {
+        width: calc(100% - 20px);
+        max-width: none;
+        left: 10px;
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Executive Office + Secretary Room -->
+    <section class="office-hero">
+      <div class="office-scene">
+        <img src="office-bg.png" alt="조은님 집무실과 비서실" class="office-bg" />
+        <div class="office-overlay"></div>
+
+        <div class="office-header-badge">
+          <div class="suite-tag">✦ EXECUTIVE SUITE · PARK JO-EUN</div>
+          <h1 class="office-title">조은님 집무실 &amp; 비서실</h1>
+          <p class="office-sub">오늘부터 앞으로 할 일, 비서팀이 한눈에 정리해 뒀어요</p>
+        </div>
+
+        <!-- Secretary Office Glass Zone -->
+        <div class="secretary-zone">
+          <div class="zone-label">
+            <span>GLASS SECRETARY ROOM · 비서실</span>
+            <span style="color:#dfd4c4;font-weight:500;">누르면 담당 업무 보기</span>
+          </div>
+          <div class="cast-row">
+            <!-- 죠니 (수석 비서) -->
+            <button type="button" class="cast-btn active" data-cast="jyoni">
+              <svg class="cast-svg bob-1" viewBox="0 0 80 80" aria-label="수석 비서 죠니">
+                <!-- Headset -->
+                <path d="M18 38 C18 20, 62 20, 62 38" fill="none" stroke="#d4af6e" stroke-width="3" stroke-linecap="round"/>
+                <rect x="13" y="34" width="7" height="12" rx="3.5" fill="#d4af6e"/>
+                <path d="M16 44 Q18 54 32 54" fill="none" stroke="#d4af6e" stroke-width="2" stroke-linecap="round"/>
+                <!-- Pink consonant ㅈ body -->
+                <path d="M23 24 H57 V31 H44 L58 58 H48 L40 41 L32 58 H22 L36 31 H23 Z" fill="#f48fb1" stroke="#ffd8e6" stroke-width="1.5" stroke-linejoin="round"/>
+                <!-- Eyes -->
+                <circle class="eye-blink" cx="35" cy="36" r="2.6" fill="#2a191e"/>
+                <circle class="eye-blink" cx="45" cy="36" r="2.6" fill="#2a191e"/>
+                <circle cx="35.8" cy="35.2" r="0.8" fill="#ffffff"/>
+                <circle cx="45.8" cy="35.2" r="0.8" fill="#ffffff"/>
+                <!-- Smile & cheeks -->
+                <circle cx="30" cy="40" r="2" fill="#f06292" opacity="0.55"/>
+                <circle cx="50" cy="40" r="2" fill="#f06292" opacity="0.55"/>
+                <path d="M37 41 Q40 44 43 41" fill="none" stroke="#2a191e" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span class="cast-name">죠니 (ㅈ)</span>
+              <span class="cast-role">수석 비서</span>
+            </button>
+
+            <!-- 까망이 (검정 고양이 서브 비서) -->
+            <button type="button" class="cast-btn" data-cast="blackcat">
+              <svg class="cast-svg bob-2" viewBox="0 0 80 80" aria-label="서브 비서 검정 고양이">
+                <!-- Tail -->
+                <path d="M56 64 Q69 58 65 44" fill="none" stroke="#1e1c20" stroke-width="6" stroke-linecap="round"/>
+                <!-- Body -->
+                <ellipse cx="40" cy="58" rx="17" ry="14" fill="#1e1c20" stroke="#3a363f" stroke-width="1.2"/>
+                <!-- White Collar & Gold Tie -->
+                <path d="M31 48 L40 54 L49 48 Z" fill="#f7f1e5"/>
+                <circle cx="40" cy="53" r="2.3" fill="#d4af6e"/>
+                <!-- Ears -->
+                <polygon points="23,28 21,12 34,22" fill="#1e1c20" stroke="#3a363f" stroke-width="1"/>
+                <polygon points="57,28 59,12 46,22" fill="#1e1c20" stroke="#3a363f" stroke-width="1"/>
+                <polygon points="24,25 23,16 31,22" fill="#4e3d42"/>
+                <polygon points="56,25 57,16 49,22" fill="#4e3d42"/>
+                <!-- Head -->
+                <ellipse cx="40" cy="34" rx="18" ry="15" fill="#1e1c20" stroke="#3a363f" stroke-width="1.2"/>
+                <!-- Amber Eyes -->
+                <ellipse class="eye-blink" cx="33" cy="33" rx="2.8" ry="3.2" fill="#f3c15a"/>
+                <ellipse class="eye-blink" cx="47" cy="33" rx="2.8" ry="3.2" fill="#f3c15a"/>
+                <ellipse cx="33" cy="33" rx="1.1" ry="2.2" fill="#121013"/>
+                <ellipse cx="47" cy="33" rx="1.1" ry="2.2" fill="#121013"/>
+                <!-- Nose & Whiskers -->
+                <polygon points="38.5,37 41.5,37 40,39" fill="#e8949e"/>
+                <path d="M22 36 L14 34 M22 39 L14 40 M58 36 L66 34 M58 39 L66 40" stroke="#7c7585" stroke-width="1.1" stroke-linecap="round"/>
+              </svg>
+              <span class="cast-name">까망이</span>
+              <span class="cast-role">루틴·기록</span>
+            </button>
+
+            <!-- 호랑이 (호랑이무늬 고양이 서브 비서) -->
+            <button type="button" class="cast-btn" data-cast="tigercat">
+              <svg class="cast-svg bob-3" viewBox="0 0 80 80" aria-label="서브 비서 호랑이무늬 고양이">
+                <!-- Tail with stripes -->
+                <path d="M56 64 Q69 58 65 44" fill="none" stroke="#d98a3c" stroke-width="6" stroke-linecap="round"/>
+                <!-- Body -->
+                <ellipse cx="40" cy="58" rx="17" ry="14" fill="#df9342"/>
+                <!-- Tabby stripes on body -->
+                <path d="M27 56 Q31 54 33 57 M47 57 Q50 54 53 56" stroke="#753d14" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                <!-- Cream chest & mini tie -->
+                <ellipse cx="40" cy="59" rx="8" ry="8" fill="#fbead2"/>
+                <polygon points="38,51 42,51 41,59 40,61 39,59" fill="#2c5e4f"/>
+                <!-- Ears -->
+                <polygon points="23,28 21,12 34,22" fill="#df9342"/>
+                <polygon points="57,28 59,12 46,22" fill="#df9342"/>
+                <polygon points="24,25 23,16 31,22" fill="#f6c7b6"/>
+                <polygon points="56,25 57,16 49,22" fill="#f6c7b6"/>
+                <!-- Head -->
+                <ellipse cx="40" cy="34" rx="18" ry="15" fill="#df9342"/>
+                <!-- Forehead & Cheek Tiger Stripes -->
+                <path d="M40 20 V26 M35 21 L36 26 M45 21 L44 26" stroke="#753d14" stroke-width="2" stroke-linecap="round"/>
+                <path d="M23 32 L28 33 M23 36 L28 36 M57 32 L52 33 M57 36 L52 36" stroke="#753d14" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- Muzzle -->
+                <ellipse cx="40" cy="39" rx="7" ry="4.5" fill="#fbead2"/>
+                <!-- Green Eyes -->
+                <ellipse class="eye-blink" cx="33" cy="33" rx="2.7" ry="3" fill="#77c38a"/>
+                <ellipse class="eye-blink" cx="47" cy="33" rx="2.7" ry="3" fill="#77c38a"/>
+                <ellipse cx="33" cy="33" rx="1.1" ry="2.1" fill="#1b261e"/>
+                <ellipse cx="47" cy="33" rx="1.1" ry="2.1" fill="#1b261e"/>
+                <!-- Nose & Whiskers -->
+                <polygon points="38.5,37 41.5,37 40,39" fill="#d9756c"/>
+                <path d="M22 37 L14 36 M22 40 L14 41 M58 37 L66 36 M58 40 L66 41" stroke="#8a5a32" stroke-width="1.1" stroke-linecap="round"/>
+              </svg>
+              <span class="cast-name">호랑이</span>
+              <span class="cast-role">리서치·영어</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="secretary-brief-bar">
+        <div class="speech-text" id="speechBox">
+          <strong>수석 비서 죠니:</strong> 조은님, 오늘 캘린더 일정은 비어 있어요! 칠순잔치 예약이랑 전세 조건만 정해 주시면 바로 움직일게요.
+        </div>
+        <a href="prompt:죠니 비서실 대시보드 보고 연락했어요. 오늘 이어서 진행할 일 정해 줄게요." class="quick-ask">비서실에 지시하기</a>
+      </div>
+    </section>
+
+    <!-- KPI Summary -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">진행·대기 안건</div>
+        <div class="kpi-value" id="kpiActive">5건</div>
+        <div class="kpi-note">칠순·전세·채용·계정·캡컷</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">매일 자동 루틴</div>
+        <div class="kpi-value" id="kpiRoutine">0 / 7</div>
+        <div class="kpi-note">오늘 체크 완료 기준</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">다가오는 강의·모임</div>
+        <div class="kpi-value">3건</div>
+        <div class="kpi-note">12/3 캔바 · 12/4 미리캔버스</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">거주지 기준</div>
+        <div class="kpi-value" style="font-size:16px; padding-top:4px;">만수 4동</div>
+        <div class="kpi-note">인천 남동구 · 날씨·채용 연동</div>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Grid -->
+    <div class="main-grid">
+      <!-- Left: Projects & Upcoming Tasks -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">📋 진행 중 &amp; 앞으로 할 일</h2>
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-btn active" data-filter="all">전체</button>
+            <button type="button" class="filter-btn" data-filter="wait">답변 대기</button>
+            <button type="button" class="filter-btn" data-filter="active">진행 중</button>
+            <button type="button" class="filter-btn" data-filter="done">완료</button>
+          </div>
+        </div>
+
+        <div class="task-list" id="taskList">
+          <article class="task-item" data-status="wait" data-owner="jyoni" data-key="task_done_mom70">
+            <div class="task-top">
+              <input type="checkbox" class="task-check" id="task_done_mom70" />
+              <div class="task-body">
+                <div class="task-meta">
+                  <span class="badge badge-wait">답변 대기</span>
+                  <span class="badge badge-owner">죠니 담당</span>
+                </div>
+                <h3 class="task-title">어머니 칠순잔치 예약 · 천마골 (14인 단독룸)</h3>
+                <p class="task-desc">인천 서구 가좌동 천마골(032-724-9770) 확인 완료. 모임 날짜, 점심/저녁, 생신상 여부만 정해 주시면 바로 전화 예약해요.</p>
+                <div class="task-actions">
+                  <a href="prompt:천마골 칠순잔치 날짜랑 시간 정해 줄게요." class="action-link">예약 날짜 정하기</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="task-item" data-status="wait" data-owner="tigercat" data-key="task_done_house">
+            <div class="task-top">
+              <input type="checkbox" class="task-check" id="task_done_house" />
+              <div class="task-body">
+                <div class="task-meta">
+                  <span class="badge badge-wait">조건 대기</span>
+                  <span class="badge badge-owner">호랑이 담당</span>
+                </div>
+                <h3 class="task-title">인천 서구 전세 2억대 아파트 찾기</h3>
+                <p class="task-desc">대동(1.85억)·한신그랜드힐(2억)·풍림아이원2차(2억)·부평그랑힐스(2.2~2.3억) 4곳 비교 완료. 희망 평수·동네·입주 시기 맞추기.</p>
+                <div class="task-actions">
+                  <a href="prompt:인천 서구 전세 원하는 평수랑 동네, 입주 시기 알려 줄게요." class="action-link">희망 조건 보내기</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="task-item" data-status="active" data-owner="tigercat" data-key="task_done_jobs">
+            <div class="task-top">
+              <input type="checkbox" class="task-check" id="task_done_jobs" />
+              <div class="task-body">
+                <div class="task-meta">
+                  <span class="badge badge-active">진행 중</span>
+                  <span class="badge badge-owner">호랑이 담당</span>
+                </div>
+                <h3 class="task-title">IT·AI &amp; 영유아보육 강사 채용 공고 확인</h3>
+                <p class="task-desc">부평구 e-배움터(12/2~12/8 접수 시작), 여주시평생학습관(~12/4), 인천시설공단(~12/8), 인천 어린이집 보육교사 다수.</p>
+                <div class="task-actions">
+                  <a href="prompt:오늘 나온 강사 채용 공고 중에 지원 서류 같이 챙겨 줘." class="action-link">지원 준비 요청</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="task-item" data-status="active" data-owner="tigercat" data-key="task_done_english">
+            <div class="task-top">
+              <input type="checkbox" class="task-check" id="task_done_english" />
+              <div class="task-body">
+                <div class="task-meta">
+                  <span class="badge badge-active">루틴 운영</span>
+                  <span class="badge badge-owner">호랑이 담당</span>
+                </div>
+                <h3 class="task-title">매일 10문장 영어 회화 (토익 스피킹 + 일상)</h3>
+                <p class="task-desc">12/1 화요일 10문장 다이얼로그 전송 완료. 현재 아침 7시 자동 전화는 일시중지 상태이며, 원하실 때 바로 전화 가능.</p>
+                <div class="task-actions">
+                  <a href="prompt:지금 영어 회화 전화 걸어 줘." class="action-link">지금 전화 받기</a>
+                  <a href="prompt:매일 아침 7시 영어 전화 다시 켜 줘." class="action-link">7시 루틴 재개</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="task-item" data-status="wait" data-owner="jyoni" data-key="task_done_accounts">
+            <div class="task-top">
+              <input type="checkbox" class="task-check" id="task_done_accounts" />
+              <div class="task-body">
+                <div class="task-meta">
+                  <span class="badge badge-wait">보류 중</span>
+                  <span class="badge badge-owner">죠니 담당</span>
+                </div>
+                <h3 class="task-title">코레일 · 캐치테이블 · 쿠팡 · 네이버 메일 연결</h3>
+                <p class="task-desc">아이디·계정 기억이 안 나 보류 중. 원하실 때 제가 계정 찾기부터 같이 도와드릴 수 있어요.</p>
+                <div class="task-actions">
+                  <a href="prompt:보류해 둔 사이트 계정 찾기 도와줘." class="action-link">계정 찾기 도움</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="task-item" data-status="active" data-owner="blackcat" data-key="task_done_capcut">
+            <div class="task-top">
+              <input type="checkbox" class="task-check" id="task_done_capcut" />
+              <div class="task-body">
+                <div class="task-meta">
+                  <span class="badge badge-active">직접 신청 예정</span>
+                  <span class="badge badge-owner">까망이 담당</span>
+                </div>
+                <h3 class="task-title">인천 AI디지털배움터 캡컷 온라인 강의 신청</h3>
+                <p class="task-desc">월요일 저녁 7시 실시간 Zoom 과정(12/11까지 무료). 신청 완료 후 캘린더 등록도 맡겨 주세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="task-item is-done" data-status="done" data-owner="blackcat" data-key="task_done_notion_setup">
+            <div class="task-top">
+              <input type="checkbox" class="task-check" id="task_done_notion_setup" checked />
+              <div class="task-body">
+                <div class="task-meta">
+                  <span class="badge badge-done">완료</span>
+                  <span class="badge badge-owner">까망이 담당</span>
+                </div>
+                <h3 class="task-title">노션 3종 페이지 구축 &amp; 어머님 생신 식사</h3>
+                <p class="task-desc">가계지출 관리 · SNS 기록 · 죠니와 대화 정리 노션 페이지 생성 완료. 11/30 어머님 생신 식사 및 식재료 주문 완료.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Right: Calendar + Daily Routines + Notion Links -->
+      <div class="side-stack">
+        <!-- Upcoming Schedule -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">📅 이번 주 · 다음 주 일정</h2>
+          </div>
+          <div class="sched-list">
+            <div class="sched-row">
+              <span class="sched-date">오늘 12/2(수)</span>
+              <span class="sched-name">공식 일정 없음 (재충전)</span>
+              <span class="sched-time">여유</span>
+            </div>
+            <div class="sched-row">
+              <span class="sched-date">12/3(목)</span>
+              <span class="sched-name">캔바 왕초보반</span>
+              <span class="sched-time">21:00~22:30</span>
+            </div>
+            <div class="sched-row">
+              <span class="sched-date">12/4(금)</span>
+              <span class="sched-name">미리캔버스로 활동자료 만들기</span>
+              <span class="sched-time">21:00~22:30</span>
+            </div>
+            <div class="sched-row">
+              <span class="sched-date">12/8(화)</span>
+              <span class="sched-name">[모멘토스 7기] 휴남동 서점입니다</span>
+              <span class="sched-time">21:00~22:30</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Daily Routines -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">⏰ 매일 비서실 루틴 (까망이 챙김)</h2>
+          </div>
+          <div class="task-list" id="routineList">
+            <label class="routine-row">
+              <input type="checkbox" class="task-check routine-check" id="routine_0530" />
+              <span class="routine-time">05:30</span>
+              <div class="routine-info">
+                <div class="routine-name">모닝콜 &amp; 아침 브리핑</div>
+                <div class="routine-sub">만수동 날씨 · 일정 · 강사 채용</div>
+              </div>
+              <span class="routine-pill">가동중</span>
+            </label>
+
+            <label class="routine-row">
+              <input type="checkbox" class="task-check routine-check" id="routine_0700" />
+              <span class="routine-time">07:00</span>
+              <div class="routine-info">
+                <div class="routine-name">영어 회화 전화 &amp; 10문장</div>
+                <div class="routine-sub">06:50 다이얼로그 · 07:00 통화</div>
+              </div>
+              <span class="routine-pill paused">일시중지</span>
+            </label>
+
+            <label class="routine-row">
+              <input type="checkbox" class="task-check routine-check" id="routine_1230" />
+              <span class="routine-time">12:30</span>
+              <div class="routine-info">
+                <div class="routine-name">점심 컨디션 &amp; 오후 일정</div>
+                <div class="routine-sub">오후 일정 및 준비물 브리핑</div>
+              </div>
+              <span class="routine-pill">가동중</span>
+            </label>
+
+            <label class="routine-row">
+              <input type="checkbox" class="task-check routine-check" id="routine_1700" />
+              <span class="routine-time">17:00</span>
+              <div class="routine-info">
+                <div class="routine-name">SNS 강사 섭외 글감 체크</div>
+                <div class="routine-sub">인스타·블로그·쇼츠 → 노션 기록</div>
+              </div>
+              <span class="routine-pill">가동중</span>
+            </label>
+
+            <label class="routine-row">
+              <input type="checkbox" class="task-check routine-check" id="routine_1900" />
+              <span class="routine-time">19:00</span>
+              <div class="routine-info">
+                <div class="routine-name">둥이(수정·수린) 케어 체크</div>
+                <div class="routine-sub">저녁 식사 · 숙제 · 준비물</div>
+              </div>
+              <span class="routine-pill">가동중</span>
+            </label>
+
+            <label class="routine-row">
+              <input type="checkbox" class="task-check routine-check" id="routine_2000" />
+              <span class="routine-time">20:00</span>
+              <div class="routine-info">
+                <div class="routine-name">매일 금주 도우미</div>
+                <div class="routine-sub">저녁 유혹 방어 응원</div>
+              </div>
+              <span class="routine-pill">가동중</span>
+            </label>
+
+            <label class="routine-row">
+              <input type="checkbox" class="task-check routine-check" id="routine_2100" />
+              <span class="routine-time">21:00</span>
+              <div class="routine-info">
+                <div class="routine-name">저녁 루틴 통합 체크</div>
+                <div class="routine-sub">운동·청소·독서·SNS → 노션 저장</div>
+              </div>
+              <span class="routine-pill">가동중</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Notion & Quick Actions -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">🗂️ 노션 워크스페이스 바로가기</h2>
+          </div>
+          <div class="link-grid">
+            <a class="notion-link" href="https://app.notion.com/p/42856c25d4a2810eae4de6d65d798d1f">
+              <span>💬 죠니와 대화 정리</span>
+              <span>열기 →</span>
+            </a>
+            <a class="notion-link" href="https://app.notion.com/p/42756c25d4a2814d9676e5bed0d75433">
+              <span>💰 가계지출 관리</span>
+              <span>열기 →</span>
+            </a>
+            <a class="notion-link" href="https://app.notion.com/p/SNS-42756c25d4a281999b23df958758b382">
+              <span>📱 SNS 기록</span>
+              <span>열기 →</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const speeches = {
+        jyoni: "<strong>수석 비서 죠니:</strong> 조은님, 오늘 캘린더 일정은 비어 있어요! 칠순잔치 예약이랑 전세 조건만 정해 주시면 바로 움직일게요.",
+        blackcat: "<strong>서브 비서 까망이 (검정 고양이):</strong> 야옹~ 아침 브리핑부터 밤 9시 운동·청소·독서·SNS 체크까지 노션 장부에 빈틈없이 적고 있어요!",
+        tigercat: "<strong>서브 비서 호랑이 (호랑이무늬 고양이):</strong> 오늘 12/2 접수 시작한 부평구 e-배움터 공고랑 인천 서구 전세 매물, 영어 10문장까지 제가 다 쥐고 대기 중이에요!"
+      };
+
+      const speechBox = document.getElementById("speechBox");
+      const castBtns = document.querySelectorAll(".cast-btn");
+      const taskItems = document.querySelectorAll("#taskList .task-item");
+
+      // Secretary cast selection (UI only in sessionStorage)
+      function selectCast(castId) {
+        castBtns.forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.cast === castId);
+        });
+        if (speeches[castId]) {
+          speechBox.innerHTML = speeches[castId];
+        }
+        taskItems.forEach(function (item) {
+          item.classList.toggle("highlight", item.dataset.owner === castId);
+        });
+        try {
+          sessionStorage.setItem("selected_cast", castId);
+        } catch (e) {}
+      }
+
+      castBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectCast(btn.dataset.cast);
+        });
+      });
+
+      // Filter tabs
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      let currentFilter = "all";
+
+      function applyFilter(filter) {
+        currentFilter = filter;
+        filterBtns.forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.filter === filter);
+        });
+        taskItems.forEach(function (item) {
+          const isDone = item.classList.contains("is-done");
+          const status = isDone ? "done" : item.dataset.status;
+          const show = filter === "all" || status === filter;
+          item.style.display = show ? "" : "none";
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyFilter(btn.dataset.filter);
+        });
+      });
+
+      // Update KPI counters
+      function updateKPIs() {
+        let openTasks = 0;
+        taskItems.forEach(function (item) {
+          if (!item.classList.contains("is-done")) openTasks++;
+        });
+        document.getElementById("kpiActive").textContent = openTasks + "건";
+
+        const routineChecks = document.querySelectorAll(".routine-check");
+        let doneRoutines = 0;
+        routineChecks.forEach(function (cb) {
+          if (cb.checked) doneRoutines++;
+        });
+        document.getElementById("kpiRoutine").textContent = doneRoutines + " / " + routineChecks.length;
+      }
+
+      // Restore & bind task checkboxes (each item has its own localStorage key)
+      document.querySelectorAll(".task-check").forEach(function (cb) {
+        const key = cb.id;
+        try {
+          const saved = localStorage.getItem(key);
+          if (saved === "1") cb.checked = true;
+          else if (saved === "0") cb.checked = false;
+        } catch (e) {}
+
+        const card = cb.closest(".task-item");
+        if (card) {
+          card.classList.toggle("is-done", cb.checked);
+        }
+
+        cb.addEventListener("change", function () {
+          try {
+            localStorage.setItem(key, cb.checked ? "1" : "0");
+          } catch (e) {}
+          if (card) {
+            card.classList.toggle("is-done", cb.checked);
+            applyFilter(currentFilter);
+          }
+          updateKPIs();
+        });
+      });
+
+      try {
+        const lastCast = sessionStorage.getItem("selected_cast");
+        if (lastCast && speeches[lastCast]) selectCast(lastCast);
+      } catch (e) {}
+
+      updateKPIs();
+    })();
+  </script>
+</body>
+</html>
