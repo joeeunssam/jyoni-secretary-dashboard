@@ -2079,6 +2079,7 @@
           if (entry.card.parentElement !== target) {
             if (target === doneListEl) {
               entry.card.dataset.src = entry.src;
+              entry.card.style.display = "";
               doneListEl.insertBefore(entry.card, doneListEl.firstChild);
               if (freshCb === entry.cb) {
                 entry.card.classList.add("is-fresh");
