@@ -43,7 +43,7 @@
       margin: 0 auto;
       padding: 14px 14px 28px;
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 16px;
     }
 
@@ -550,15 +550,28 @@
     /* Main Left-Dashboard Layout */
     .main-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 16px;
     }
 
     @media (min-width: 900px) {
       .main-grid {
-        grid-template-columns: 1.1fr 1fr;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
         align-items: start;
       }
+    }
+
+    /* 좁은 화면에서 페이지가 가로로 밀리지 않도록 */
+    .left-control-nav,
+    .container,
+    .left-dashboard,
+    .side-stack,
+    .panel,
+    .office-hero,
+    .cast-row,
+    .kpi-grid,
+    .todo-group {
+      min-width: 0;
     }
 
     .left-dashboard,
