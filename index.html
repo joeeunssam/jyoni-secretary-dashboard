@@ -556,7 +556,7 @@
 
     @media (min-width: 900px) {
       .main-grid {
-        grid-template-columns: 1.55fr 1fr;
+        grid-template-columns: 1.1fr 1fr;
         align-items: start;
       }
     }
@@ -977,6 +977,141 @@
       background: rgba(181, 137, 68, 0.22);
     }
 
+    /* ==== 체크 / 미체크 분리 레이아웃 ==== */
+    .panel-sub-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      line-height: 1.5;
+    }
+
+    .panel-sub-note strong {
+      color: #4f4235;
+    }
+
+    .count-chip {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+
+    .empty-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* 우측 📌 미체크 할 일 — 그룹 */
+    .todo-group {
+      min-width: 0;
+    }
+
+    .todo-group + .todo-group {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(181, 137, 68, 0.22);
+    }
+
+    .todo-group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .todo-group-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #4f4235;
+    }
+
+    #sec-todo .task-item {
+      padding: 11px;
+    }
+
+    #sec-todo .task-desc {
+      font-size: 12px;
+    }
+
+    #sec-todo .filter-tabs {
+      flex: 0 0 auto;
+    }
+
+    /* 좌측 ✅ 내가 체크한 항목 */
+    #doneList {
+      gap: 8px;
+    }
+
+    #doneList:empty {
+      display: none;
+    }
+
+    #doneList .task-item {
+      background: #fbfaf5;
+      border-color: rgba(45, 134, 83, 0.24);
+      opacity: 1;
+    }
+
+    #doneList .task-item::before {
+      content: attr(data-src);
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--green);
+      background: rgba(45, 134, 83, 0.1);
+      border-radius: 999px;
+      padding: 2px 7px;
+      margin-bottom: 6px;
+    }
+
+    #doneList .task-item.is-fresh {
+      animation: doneLand 0.8s ease;
+    }
+
+    @keyframes doneLand {
+      0% { transform: scale(0.985); box-shadow: 0 0 0 3px rgba(45, 134, 83, 0.3); }
+      100% { transform: scale(1); box-shadow: none; }
+    }
+
+    /* 지난 자료함 접기 */
+    .archive-more {
+      margin-top: 2px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid rgba(181, 137, 68, 0.16);
+      padding: 2px 10px 4px;
+    }
+
+    .archive-more > summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      padding: 8px 2px;
+      list-style: none;
+    }
+
+    .archive-more > summary::-webkit-details-marker { display: none; }
+
+    .archive-more > summary::after { content: " ▾"; }
+
+    .archive-more[open] > summary::after { content: " ▴"; }
+
+    .archive-more > .task-list { margin: 8px 0 6px; }
+
     @media (max-width: 540px) {
       .office-scene {
         aspect-ratio: auto;
@@ -1012,10 +1147,11 @@
       <nav class="nav-menu">
         <a href="#sec-office" class="nav-item active">🏢 집무실 · 비서실</a>
         <a href="#sec-routine" class="nav-item">⏰ 매일 루틴 차트</a>
-        <a href="#sec-tasks" class="nav-item">📋 진행 · 대기 안건</a>
-        <a href="#sec-gmail" class="nav-item">📧 Gmail 체크</a>
+        <a href="#sec-archive" class="nav-item">📌 매일 소식</a>
+        <a href="#sec-done" class="nav-item">✅ 체크한 항목</a>
+        <a href="#sec-todo" class="nav-item">📌 미체크 할 일</a>
+        <a href="#sec-todo" class="nav-item">📧 Gmail 체크</a>
         <a href="#sec-calendar" class="nav-item">📅 12월 캘린더</a>
-        <a href="#sec-archive" class="nav-item">📌 브리핑 · 자료함</a>
         <a href="#sec-bookmarks" class="nav-item">🔗 자주 가는 사이트</a>
         <a href="#sec-notion" class="nav-item">🗂️ 노션 바로가기</a>
       </nav>
@@ -1144,7 +1280,7 @@
 
       <div class="secretary-brief-bar">
         <div class="speech-text" id="speechBox">
-          <strong>수석 비서 죠니:</strong> 조은쌤, 오늘 캘린더 일정은 비어 있어요! 체크하신 항목은 목록에서 바로 정리되고 노션 저장 버튼으로 한 번에 기록할 수 있어요.
+          <strong>수석 비서 죠니:</strong> 조은쌤, 오늘 09시부터 16시까지 출장 일정이에요. 왼쪽엔 오늘 매일 소식과 체크하신 항목이, 오른쪽엔 미체크 할 일이 모여 있어요. 체크하는 순간 왼쪽으로 옮겨져요!
         </div>
         <a href="prompt:죠니 비서실 대시보드 보고 연락했어요. 체크한 항목 노션에 저장해 줘." class="quick-ask">노션에 저장하기</a>
       </div>
@@ -1220,15 +1356,15 @@
       </div>
     </section>
 
-    <!-- Main Dashboard Grid: Left = Dashboard (KPI + Tasks), Right = Schedule + Routines + Notion -->
+    <!-- Main Dashboard Grid: Left = 매일 소식 + ✅ 체크한 항목 / Right = 📌 미체크 할 일 + 캘린더 -->
     <div class="main-grid">
-      <!-- Left Column: Executive Dashboard -->
+      <!-- Left Column: 매일 소식 → ✅ 내가 체크한 항목 -->
       <div class="left-dashboard">
         <section class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-label">진행·대기 안건</div>
+            <div class="kpi-label">남은 안건</div>
             <div class="kpi-value" id="kpiActive">10건</div>
-            <div class="kpi-note">수익·알바·부동산·성장</div>
+            <div class="kpi-note" id="kpiDoneNote">오늘 0개 체크 완료</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">매일 자동 루틴</div>
@@ -1247,18 +1383,234 @@
           </div>
         </section>
 
-        <section class="panel" id="sec-tasks">
-        <div class="panel-head">
-          <h2 class="panel-title">📋 진행 중 &amp; 앞으로 할 일</h2>
-          <div class="filter-tabs" role="tablist">
-            <button type="button" class="filter-btn active" data-filter="all">전체</button>
-            <button type="button" class="filter-btn" data-filter="wait">답변 대기</button>
-            <button type="button" class="filter-btn" data-filter="active">진행 중</button>
-            <button type="button" class="filter-btn" data-filter="done">완료</button>
+        <!-- 매일 소식: 오늘 아침 브리핑 · 항목별 소식 · 8시 링크 -->
+        <section class="panel" id="sec-archive">
+          <div class="panel-head">
+            <h2 class="panel-title">📌 매일 소식 · 오늘의 브리핑</h2>
+            <span class="count-chip">최근 반영 12/15 05:30</span>
           </div>
-        </div>
+          <p class="panel-sub-note">오늘 아침 브리핑과 항목별 소식, 8시 취업·지원 링크예요. 지난 소식은 맨 아래 <strong>지난 자료함</strong>에서 펼쳐 볼 수 있어요.</p>
+          <div class="task-list">
+            <div class="task-item highlight">
+              <div class="task-meta"><span class="badge badge-active">12/15(화) 아침 브리핑</span><span class="badge badge-owner">항목별 정리</span></div>
+              <div class="task-title">오늘(09:00~16:00) 출장 · 인천 흐림(최고 8°C) · 오늘 마감 충북 AI·지스펙</div>
+              <div class="archive-groups">
+                <div class="archive-group">
+                  <div class="archive-group-title">📅 오늘 일정 &amp; 날씨</div>
+                  <ul class="archive-items">
+                    <li class="archive-row"><span class="archive-row-main"><strong>출장 일정</strong> 09:00 ~ 16:00 (모닝콜 반영)</span></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>인천 날씨</strong> 현재 3°C(체감 0°C) · 최저 3°C / 최고 8°C · 흐림(이슬비 49%) · 미세먼지 좋음</span></li>
+                  </ul>
+                </div>
+                <div class="archive-group">
+                  <div class="archive-group-title">⏰ 오늘(~12/15) · 내일(~12/16) 마감</div>
+                  <ul class="archive-items">
+                    <li class="archive-row"><span class="archive-row-main"><strong>충북 AI 미디어 교육 강사</strong><span class="archive-deadline">오늘 ~12/15 17시</span></span><a class="archive-link" href="https://www.cbcon.co.kr/bbs/BoardDetail.do?bbsId=BBSMSTR_000000000001&menuNo=104001000&nttId=218" target="_blank">충북콘텐츠</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>지스펙㈜ Claude Code·생성형 AI 강사</strong><span class="archive-deadline">오늘 ~12/15</span></span><a class="archive-link" href="https://m.jobkorea.co.kr/Recruit/GI_Read/50458335?sc=226" target="_blank">잡코리아</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>군포시 AI 디지털 정보화교육 강사 6명</strong><span class="archive-deadline">내일 ~12/16 18시</span></span><a class="archive-link" href="https://www.gunpo.go.kr/www/selectEminwonView.do?key=3899&notAncmtSeCd=05&not_ancmt_mgt_no=46304" target="_blank">군포시청</a></li>
+                  </ul>
+                </div>
+                <div class="archive-group">
+                  <div class="archive-group-title">💻 신규·진행 중 IT·AI·캔바 강사</div>
+                  <ul class="archive-items">
+                    <li class="archive-row"><span class="archive-row-main"><strong>더휴먼컴퓨터아트아카데미 생성형 AI·캔바·캡컷 강사</strong> (수원)<span class="archive-deadline">~2027/01/03</span></span><a class="archive-link" href="https://www.jobkorea.co.kr/Recruit/GI_Read/50413457?Oem_Code=C900&api=963" target="_blank">잡코리아</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>시사IT아카데미 CANVA 강사</strong> (역삼)<span class="archive-deadline">~12/31</span></span><a class="archive-link" href="https://m.jobkorea.co.kr/Recruit/GI_Read/50395982?sc=640" target="_blank">잡코리아</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>스타트업코드 인공지능 강사</strong> (금천)<span class="archive-deadline">~12/18</span></span><a class="archive-link" href="https://job.incruit.com/entry/jobpost.asp?job=2611180000325" target="_blank">인크루트</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>청라스마트러닝센터 레고 로봇·코딩</strong> (인천 서구)<span class="archive-deadline">~12/30</span></span><a class="archive-link" href="https://www.saramin.co.kr/zf_user/jobs/list/industry?ind_key=60201" target="_blank">사람인</a></li>
+                  </ul>
+                </div>
+                <div class="archive-group">
+                  <div class="archive-group-title">💼 인천 당일지급 단기 알바</div>
+                  <ul class="archive-items">
+                    <li class="archive-row"><span class="archive-row-main"><strong>남동인더스파크역 마스크팩 좌식 포장</strong> (시급 11,000원·당일지급)<span class="archive-deadline">상시</span></span><a class="archive-link" href="https://www.albamon.com/jobs/detail/120739421?logpath=7&sc=524" target="_blank">알바몬</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>호구포역 화장품 단순포장</strong> (시급 10,320원·당일지급)<span class="archive-deadline">15일부터</span></span><a class="archive-link" href="https://jobs.daangn.com/job-posts/14%EC%9D%BC%EB%B6%80%ED%84%B0-%EB%8B%B9%EC%9D%BC%EC%A7%80%EA%B8%89-%ED%99%94%EC%9E%A5%ED%92%88-%EB%8B%A8%EC%88%9C%ED%8F%AC%EC%9E%A5-d5etr77pbfe7" target="_blank">당근알바</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>서구 석남동 에센스 포장</strong> (일급 82,560원·당일지급)<span class="archive-deadline">~12/25</span></span><a class="archive-link" href="https://www.albamon.com/jobs/detail/120750432?logpath=1&productCount=2&sc=508&searchKeyword=%EC%9E%A5%EB%85%84&searchRow=3" target="_blank">알바몬</a></li>
+                  </ul>
+                </div>
+                <div class="archive-group">
+                  <div class="archive-group-title">🏛️ 소상공인·여성기업 지원사업</div>
+                  <ul class="archive-items">
+                    <li class="archive-row"><span class="archive-row-main"><strong>소상공인 경영안정 바우처 지원사업</strong><span class="archive-deadline">~12/18</span></span><a class="archive-link" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117908" target="_blank">기업마당</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>인천 1인 자영업자 고용보험료 지원</strong><span class="archive-deadline">~12/18</span></span><a class="archive-link" href="https://www.icsp.or.kr/main/bsns/ancm/view.do?bsns_ancm_sn=112" target="_blank">성장대로</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>2026년 여성기업 육성사업</strong><span class="archive-deadline">~12/31</span></span><a class="archive-link" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118204" target="_blank">기업마당</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
 
-        <div class="task-list" id="taskList">
+            <div class="task-item">
+              <div class="task-meta"><span class="badge badge-active">12/14(월) 오전 8시 취업·사업 링크</span></div>
+              <div class="task-title">보육교사·인천 단기 알바 · 강사 · 소상공인 지원</div>
+              <div class="archive-groups">
+                <div class="archive-group">
+                  <div class="archive-group-title">👶 인천 보육교사·연장반</div>
+                  <ul class="archive-items">
+                    <li class="archive-row"><span class="archive-row-main"><strong>국공립송도센트럴시티어린이집 대체교사</strong><span class="archive-deadline">~12/31</span></span><a class="archive-link" href="https://job.ibabynews.com/j16978" target="_blank">베이비뉴스</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>국공립풍경채산들바람어린이집 연장반</strong><span class="archive-deadline">~12/31</span></span><a class="archive-link" href="https://job.ibabynews.com/j14766" target="_blank">베이비뉴스</a></li>
+                  </ul>
+                </div>
+                <div class="archive-group">
+                  <div class="archive-group-title">💻 강사·단기 참고</div>
+                  <ul class="archive-items">
+                    <li class="archive-row"><span class="archive-row-main"><strong>㈜와이즈교육 생성형 AI·코딩</strong> (시급 4만)<span class="archive-deadline">상시</span></span><a class="archive-link" href="https://www.albamon.com/jobs/detail/120718055?logpath=16&sc=532" target="_blank">알바몬</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>갈산역 5일단기 조립</strong> (총 71만+)<span class="archive-deadline">~12/25</span></span><a class="archive-link" href="https://www.albamon.com/jobs/detail/120741434?logpath=11&productCount=2&sc=525" target="_blank">알바몬</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>코리아파트너즈 톡선물하기 10시-4시</strong> (재택가능)<span class="archive-deadline">~12/18</span></span><a class="archive-link" href="https://www.albamon.com/jobs/detail/120715982?logpath=7&productCount=1&sc=524" target="_blank">알바몬</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <details class="archive-more">
+              <summary>지난 자료함 펼치기 (12건 · 대학원·자격증·강사 공고·지원사업)</summary>
+              <div class="task-list">
+            <div class="task-item">
+              <div class="task-meta"><span class="badge badge-active">2027·내년 목표 · 명문 대학원 (유아교육·아동학)</span></div>
+              <div class="task-title">연세대·이화여대·중앙대·서울대·숙명여대 (교육행정 석사 보유 기준)</div>
+              <div class="archive-groups">
+                <div class="archive-group">
+                  <div class="archive-group-title">🎓 학교별 지원 조건</div>
+                  <ul class="archive-items">
+                    <li class="archive-row"><span class="archive-row-main"><strong>연세대</strong> ① 교육대학원 유아교육(야간 석사, 타전공 가능) · ② 일반대학원 아동·가족학과(석·박사, 2027 후기 4/6~4/13 접수)</span><a class="archive-link" href="https://graduate.yonsei.ac.kr/graduate/admission/general_fall_schedule.do" target="_blank">후기 일정</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>이화여대</strong> 일반대학원 유아교육학과(석·박사) &amp; 교육대학원 유아교육(야간) · 전공 무관 지원 가능</span><a class="archive-link" href="https://graduate.ewha.ac.kr/graduate/depart/info.do" target="_blank">학과 안내</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>중앙대</strong> 일반대학원 유아교육학과·아동청소년학과(석·박사) · 전공 무관 · 대면면접</span><a class="archive-link" href="https://graduate.cau.ac.kr/" target="_blank">대학원 홈</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>서울대</strong> 일반대학원 아동가족학과(석·박사) · 개정 TEPS 327 / TOEFL iBT 96 이상 필수</span><a class="archive-link" href="https://childfamily.snu.ac.kr/" target="_blank">학과 홈</a></li>
+                    <li class="archive-row"><span class="archive-row-main"><strong>숙명여대</strong> 교육대학원 유아교육(야간 석사) · 타전공 재교육과정 가능</span><a class="archive-link" href="https://ed.sookmyung.ac.kr/" target="_blank">교육대학원</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="task-item">
+              <div class="task-meta"><span class="badge badge-active">2027 대학원 진학 (유아교육·아동학)</span></div>
+              <div class="task-title">지금 지원 가능 대학원 &amp; 2027 후기 일정 (교육행정 석사 보유 기준)</div>
+              <p class="task-desc">• <strong>한양사이버대 일반대학원 아동학과 (석·박사)</strong> 100% 온라인 · 비전공 지원 가능 · <strong>~12/11 21:00 마감</strong> (화상면접 12/19~20, 석사 395만/박사 445만) · <a href="https://gsgo.hycu.ac.kr/comm/board/user/fb2b861a1a8425900f5d9b3c90957462/index.do" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>가톨릭대 일반대학원 유아교육전공 (부천)</strong> 전기 2차 <strong>12/1~12/13 24:00 접수</strong> (서류 ~12/14, 전형 12/22) · <a href="https://gs.catholic.ac.kr/gs/graduate/notice.do?mode=view&articleNo=277965" target="_blank" style="color:var(--gold);font-weight:600;">모집요강</a><br>• <strong>강남대 일반대학원 유아교육전공 (용인·Zoom면접)</strong> 추가모집 <strong>12/14~12/21</strong> (박사는 원장·설립자 자격 확인 필요) · <a href="https://grd.kangnam.ac.kr/" target="_blank" style="color:var(--gold);font-weight:600;">대학원 홈</a><br>• <strong>안양대 대학원 유아교육전공 (안양)</strong> 2차 <strong>12/21~1/5</strong> (석·박사) · <a href="https://www.anyang.ac.kr/" target="_blank" style="color:var(--gold);font-weight:600;">안내 보기</a><br>• <strong>인천대·인하대·가천대·방통대 (2027 후기 · 9월 입학)</strong> 전기(3월 입학)는 11월 마감 · 후기 <strong>내년 4~5월 접수</strong> 예정 (인천대 교육대학원 유아교육 야간 약 289만 원 / 방통대 유아교육은 유치원교사 자격증 필요)</p>
+            </div>
+            <div class="task-item">
+              <div class="task-meta"><span class="badge badge-done">무료 AI·IT 교육 강의</span></div>
+              <div class="task-title">자격증 없이 듣는 무료 AI·IT 강의 (수료증 포함)</div>
+              <p class="task-desc">• <strong>경기도 지식(GSEEK)</strong> AI·엑셀 업무 자동화 / 클로드·Gemini 특강 (수료증) · <a href="https://www.gseek.kr/" target="_blank" style="color:var(--gold);font-weight:600;">바로가기</a><br>• <strong>인천 AI디지털배움터</strong> 캡컷·브루·캔바·유튜브·AI 자동화 (~12/11 무료) · <a href="https://ablearn.kr/Incheon_AI" target="_blank" style="color:var(--gold);font-weight:600;">신청하기</a><br>• <strong>K-MOOC</strong> 대학·기관 AI/디지털 무료 강좌 + 공식 이수증 · <a href="https://www.kmooc.kr/" target="_blank" style="color:var(--gold);font-weight:600;">바로가기</a><br>• <strong>네이버 부스트코스</strong> AI 입문·제안서·파이썬 무료 · <a href="https://www.boostcourse.org/" target="_blank" style="color:var(--gold);font-weight:600;">바로가기</a> · <strong>MS Learn AI</strong> <a href="https://learn.microsoft.com/" target="_blank" style="color:var(--gold);font-weight:600;">바로가기</a> · <strong>OpenAI Academy</strong> <a href="https://academy.openai.com/" target="_blank" style="color:var(--gold);font-weight:600;">바로가기</a></p>
+            </div>
+            <div class="task-item">
+              <div class="task-meta"><span class="badge badge-wait">IT·컴퓨터·AI 자격증 일정</span></div>
+              <div class="task-title">강사 공고 우대 국가공인 · AI 자격증 접수 일정</div>
+              <p class="task-desc">• <strong>ITQ (국가공인 · 한글/엑셀/파포)</strong> 내일 <strong>12/3 10:00~12/9 접수</strong> (시험 1/9) · <a href="https://license.kpc.or.kr/nasec/rceptexmncnfirm/orgrcept/selectItemfx.do" target="_blank" style="color:var(--gold);font-weight:600;">KPC 접수</a><br>• <strong>SW코딩자격 · AI-POT(AI프롬프트)</strong> 내일 <strong>12/3 10:00~12/9 접수</strong> (시험 1/9) · <a href="https://license.kpc.or.kr/" target="_blank" style="color:var(--gold);font-weight:600;">KPC 보기</a><br>• <strong>GTQ / GTQi (국가공인 · 포토샵/일러)</strong> 12/23~12/30 접수 (시험 1/23) · 2027년 <strong>ITQ-AI·GTQ-AI</strong> 확대<br>• <strong>AICE Basic(노코딩) / Associate(파이썬·국가공인)</strong> <strong>~12/11 접수중</strong> (시험 12/18~19 온라인) · <a href="https://aice.study" target="_blank" style="color:var(--gold);font-weight:600;">AICE 신청</a></p>
+            </div>
+            <div class="task-item">
+              <div class="task-meta"><span class="badge badge-done">강사은행 등록처 (연중 상시)</span></div>
+              <div class="task-title">인천·서울·경기 지자체 강사은행(강사풀)</div>
+              <p class="task-desc">• <strong>인천인재평생교육진흥원 다모아정보망</strong> (인천 통합 강사등록) · <a href="https://itle.or.kr/user/content.do?sq=45" target="_blank" style="color:var(--gold);font-weight:600;">신청하기</a><br>• <strong>인천 남동구 평생학습 강사은행</strong> (연중모집 · 프로그램요약서 1부) · <a href="https://www.namdong.go.kr/lll/network/teacher.jsp" target="_blank" style="color:var(--gold);font-weight:600;">안내 보기</a><br>• <strong>인천 서해구 평생학습관 강사은행</strong> · <a href="https://www.seo.incheon.kr/open_content/anyedu/notice/teacher.jsp" target="_blank" style="color:var(--gold);font-weight:600;">목록 보기</a><br>• <strong>경기도 평생학습포털 GSEEK 도민 온라인강사</strong> · <a href="https://www.ggdnewlearning.kr/user/resoltutor/list" target="_blank" style="color:var(--gold);font-weight:600;">안내 보기</a><br>• <strong>성남시 배움숲 강사뱅크</strong> (연중 온라인) · <a href="https://learning.seongnam.go.kr/index.do?menu_id=00003234" target="_blank" style="color:var(--gold);font-weight:600;">신청 안내</a> · <strong>군포시</strong> <a href="https://infoedu.gunpo.go.kr/portal/contents.do?key=1008302" target="_blank" style="color:var(--gold);font-weight:600;">안내</a><br>• <strong>서울 강동구 강사은행</strong> (누구나배움학교 2시간 5만 원 지원) · <a href="https://lll.gangdong.go.kr/network/Bank.do?menucode=90" target="_blank" style="color:var(--gold);font-weight:600;">안내 보기</a><br>• <strong>서초구</strong> <a href="https://www.seocho.go.kr/site/seocho/ex/teacher/teacher.do" target="_blank" style="color:var(--gold);font-weight:600;">강사뱅크</a> · <strong>관악구</strong> <a href="https://www.gwanak.go.kr/site/edu/ex/bbs/List.do?cbIdx=287" target="_blank" style="color:var(--gold);font-weight:600;">등록 안내</a></p>
+            </div>
+            <div class="task-item">
+              <div class="task-meta"><span class="badge badge-active">방과후·유치원·컴퓨터·코딩 (4차 6곳)</span></div>
+              <div class="task-title">영유아·방과후 컴퓨터·코딩 &amp; 12~2월 겨울방학 특강</div>
+              <p class="task-desc">• <strong>서울남부교육지원청 26개 공립유치원</strong> 방학 중 에듀케어 80명 (12/21~2/26, 시급 12,570원, <strong>~12/3 08:00 마감</strong>) · <a href="https://gangsalimi.com/postings/e95b2903-3af3-4dcc-9fdf-0aca2cda8740" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>광명 연서초</strong> 방과후·돌봄 컴퓨터 강사 (시급 4만, ~12/7 이메일) · <a href="https://gangsalimi.com/postings/94c5ebca-bd3f-49ba-9a4a-36fdef8342f6" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>의정부 회룡초</strong> 방과후 컴퓨터·로봇과학 강사 (~12/8 이메일) · <a href="https://gangsalimi.com/postings/098ee080-b2bd-45cc-8d98-561b75642c5d" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>복사초병설유치원(경기)</strong> 방과후 특성화 코딩·유아음악·영어 강사 · <a href="https://gangsalimi.com/postings/0f79b2af-20f6-4b82-a6aa-205060d887ad" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>청평초 겨울방학특강</strong> 코딩·로봇과학 (1월 단기, 차시당 4만, ~12/8) · <a href="https://gangsalimi.com/postings/46e6308a-58f6-4f2a-a790-977ba1787bdf" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>시흥 신천초(컴퓨터 ~12/4) 외 시흥·수원 교육청 공고 모음</strong> · <a href="https://schooljob.site/feed/gyeonggi/siheung-si" target="_blank" style="color:var(--gold);font-weight:600;">시흥 모음 보기</a></p>
+            </div>
+            <div class="task-item">
+              <div class="task-meta"><span class="badge badge-active">서울·경기·재택 강사 (3차 5곳)</span></div>
+              <div class="task-title">오늘 설명회·대기업·수원·고양·노원 추가 공고</div>
+              <p class="task-desc">• <strong>피직박스 오늘(12/2) 밤 8시 온라인 설명회</strong> 강사 등록 후 이메일(Physicbox.ai@gmail.com) 참석 신청 · <a href="https://www.physicbox.com/notice/ai-expert-partner-day-1202" target="_blank" style="color:var(--gold);font-weight:600;">안내 보기</a><br>• <strong>에이블런 대기업 출강 AI 파트너 강사</strong> (마포·온라인, ~12/6, 교육비 20만/수료 시 15만 환급) · <a href="https://onoffmix.com/event/354339" target="_blank" style="color:var(--gold);font-weight:600;">신청 보기</a><br>• <strong>서울 수락노인종합복지관</strong> 2027 강사 45명 (노원구, 시급 3.5만, ~12/8) · <a href="https://gangsalimi.com/postings/52fcf45c-062a-43f0-91ff-fea374b664ee" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>수원 영통종합사회복지관</strong> 성인 평생교육 강사 (수원, ~12/15) · <a href="https://gangsalimi.com/postings/6a0e45cb-b35a-4a50-b1e5-d527ad2d0687" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>고양시 평생학습포털 강사은행</strong> 상시 등록 (관내 기관 직접 섭외) · <a href="https://www.goyang.go.kr/edu/M000074/S001/fw/bbs/board/00001/view.do?bbs_seq=6270" target="_blank" style="color:var(--gold);font-weight:600;">안내 보기</a></p>
+            </div>
+            <div class="task-item">
+              <div class="task-meta"><span class="badge badge-active">서울·경기·재택 강사 (2차 5곳)</span></div>
+              <div class="task-title">추가 발굴 서울·경기·재택 강사 공고</div>
+              <p class="task-desc">• <strong>김포시노인종합복지관</strong> 정보화교육 등 61개 강좌 (시급 3.5만, ~12/12 이메일) · <a href="https://gimposenior.org/bbs/board.php?bo_table=0502&wr_id=1221" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>성남 도촌종합사회복지관</strong> 평생학습·시니어스쿨 강사 (경기 성남) · <a href="https://learning.seongnam.go.kr/index.do?bbsAttrbCode=BBSA03&bbsId=BBS_00029&bbsTyCode=BBST03&menu_id=00003220&menu_link=%2Ficms%2Fbbs%2FselectBoardArticle.do&nttId=9553" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>크레버스 씨큐브코딩 평촌</strong> AI·코딩 파트 강사 (경기 안양, ~12/19) · <a href="https://zighang.com/recruitment/20b97437-3205-47a8-9e75-5b13447bd049" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>팀스파르타 내일배움캠프</strong> 온라인(재택) 튜터 (오전/오후/저녁 선택, ~12/20) · <a href="https://www.i-boss.co.kr/ab-2795-7823" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>애드인에듀</strong> AI·LLM 훈련교강사/퍼실리테이터 (서울, ~12/31) · <a href="https://zighang.com/recruitment/49979fb2-df8f-4247-90b3-3a8402b8f40d" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a></p>
+            </div>
+            <div class="task-item">
+              <div class="task-meta"><span class="badge badge-active">서울·경기·재택 강사 (1차)</span></div>
+              <div class="task-title">서울·경기·온라인 AI/디지털 강사 모집 5곳</div>
+              <p class="task-desc">• <strong>피직박스</strong> AI 교육 강사 (온·오프라인/프리랜서, 상시) · <a href="https://www.physicbox.com/notice/ai-instructor-recruitment" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>남양주시 평생학습센터</strong> 2027 교육강사 (경기, 12/2~12/8 이메일) · <a href="https://www.nyj.go.kr/www/selectBbsNttView.do?bbsNo=67&key=2497&nttNo=551961" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>서울 강동도서관</strong> 평생학습교실 강사 (서울, ~12/4) · <a href="https://gdlib.sen.go.kr/gdlib/board/view.do?board_idx=1761410&manage_idx=52&menu_idx=25" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>선정시니어센터</strong> IT디지털 스마트폰 강사 (서울 강남) · <a href="https://sjsenior.or.kr/bbs/board.php?bo_table=notice&wr_id=72" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>스타트업코드</strong> 인공지능 IT 강사 (동대문·온/오프라인 프리랜서, ~12/15) · <a href="https://bebee.com/kr/jobs/it--techmap_kr_55576198" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a></p>
+            </div>
+            <div class="task-item">
+              <div class="task-meta"><span class="badge badge-active">12~2월 단기 알바</span></div>
+              <div class="task-title">인천·온라인 단기 알바 4곳</div>
+              <p class="task-desc">• 인천 부평구 새다인어린이집 (2월까지 단기 대체교사, ~12/11) · <a href="https://job.ibabynews.com/j11354" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• 인천 남동구 남동상회 (전시판매장 기간제, 시급 12,630원, ~12/4) · <a href="https://incheonzine.com/6908" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• 재택 이빗 한국어 AI 음성 평가 (시급 25,000원, ~12/19) · <a href="https://zighang.com/recruitment/83936483-c71f-48ac-a94d-7075c65d8f85" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• 재택 Invisible Tech AI 트레이너 ($6~$65/hr, ~12/13) · <a href="https://applypick.com/companies/inv/jobs/language-alignment-resource-partner-korean-freelance-ai-trainer-project-invisible-technologies" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a></p>
+            </div>
+            <div class="task-item">
+              <div class="task-meta"><span class="badge badge-wait">사업지원금 · 강사 채용</span></div>
+              <div class="task-title">마감 임박 지원사업 &amp; 강사 공고</div>
+              <p class="task-desc">• 인천 1인 창조기업 지원센터 입주 (월 5.5만 원·멘토링, ~12/4) · <a href="https://thevc.kr/grants/2f957004f6e8e68953f69725" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• 소상공인 온라인 홍보 지원사업 (검색·배너 광고, ~12/10) · <a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128188" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• 부평구 e-배움터 정보화교육 외래 강사 (12/2~12/8 접수) · <a href="https://www.incheon.go.kr/IC010101/view?nttNo=2046377" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• 여주시평생학습관 AI·캔바 강사 (~12/4) · <a href="https://www.thesegye.com/news/view/1065612307461736" target="_blank" style="color:var(--gold);font-weight:600;">기사 보기</a></p>
+            </div>
+            <div class="task-item">
+              <div class="task-meta"><span class="badge badge-active">부동산 업로드</span></div>
+              <div class="task-title">현재 집 매물 업로드 준비 체크리스트</div>
+              <p class="task-desc">거래 형태(전세/월세/매매)·희망가, 평수(방/욕실 수)·층수·입주 가능일, 거실·주방·방·욕실·외관 사진 5~7장을 채팅에 올려 주시면 소개글과 조건표를 바로 만들어 드립니다.</p>
+            </div>
+
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 체크한 항목 모음 (미체크에서 체크하면 이곳으로 이동) -->
+        <section class="panel" id="sec-done">
+          <div class="panel-head">
+            <h2 class="panel-title">✅ 내가 체크한 항목</h2>
+            <span class="count-chip" id="doneCount">0개 완료</span>
+          </div>
+          <p class="panel-sub-note">오른쪽 <strong>📌 미체크 할 일</strong>에서 체크하면 이곳으로 옮겨져요. 체크를 풀면 다시 미체크로 돌아갑니다.</p>
+          <div class="task-list" id="doneList"></div>
+          <div class="empty-note" id="doneEmpty">아직 체크한 항목이 없어요.<br><strong>📌 미체크 할 일</strong>에서 하나씩 체크해 보세요.</div>
+          <div class="notion-sync-bar" id="notionSyncBar" style="display:none;">
+            <span id="notionSyncText">체크한 항목을 노션에 저장할 수 있어요.</span>
+            <a href="prompt:대시보드에서 체크한 완료 항목 노션에 저장해 줘." class="action-link">노션에 자동 저장 요청 →</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: 📌 미체크 할 일 → 캘린더 → 사이트 → 노션 -->
+      <div class="side-stack">
+        <!-- 미체크 항목 모음 -->
+        <section class="panel" id="sec-todo">
+          <div class="panel-head">
+            <h2 class="panel-title">📌 미체크 할 일</h2>
+            <span class="count-chip" id="todoCount">0개 남음</span>
+          </div>
+          <p class="panel-sub-note">체크하는 즉시 이 목록에서 빠져 왼쪽 <strong>✅ 내가 체크한 항목</strong>에 모여요.</p>
+
+          <div class="todo-group" id="todoRec">
+            <div class="todo-group-head">
+              <span class="todo-group-title">✨ 오늘의 비서실 추천 업무</span>
+            </div>
+            <div class="task-list" id="recList">
+            <label class="task-item" data-status="active" style="cursor:pointer;">
+              <div class="task-top">
+                <input type="checkbox" class="task-check rec-check" id="rec_done_1" />
+                <div class="task-body">
+                  <div class="task-meta"><span class="badge badge-active">오늘·내일 마감</span></div>
+                  <div class="task-title">충북 AI 미디어 강사(오늘 ~17시) &amp; 군포시 AI 강사(내일 ~18시) 지원 여부 결정하기</div>
+                </div>
+              </div>
+            </label>
+            <label class="task-item" data-status="active" style="cursor:pointer;">
+              <div class="task-top">
+                <input type="checkbox" class="task-check rec-check" id="rec_done_2" />
+                <div class="task-body">
+                  <div class="task-meta"><span class="badge badge-active">내일 강의 · 지원금</span></div>
+                  <div class="task-title">내일(12/16 21시) 캔바 AI 강의 교안 점검 &amp; 소상공인 바우처·고용보험료 지원(~12/18) 확인하기</div>
+                </div>
+              </div>
+            </label>
+            <label class="task-item" data-status="active" style="cursor:pointer;">
+              <div class="task-top">
+                <input type="checkbox" class="task-check rec-check" id="rec_done_3" />
+                <div class="task-body">
+                  <div class="task-meta"><span class="badge badge-active">단기 알바 · 토익</span></div>
+                  <div class="task-title">남동구·석남동 당일지급 단기 알바 확인 &amp; 토익 RC Set 3(26문항) 풀기</div>
+                </div>
+              </div>
+            </label>
+          </div>
+          </div>
+
+          <div class="todo-group" id="todoTasks">
+            <div class="todo-group-head">
+              <span class="todo-group-title">📋 진행 중 &amp; 앞으로 할 일</span>
+              <div class="filter-tabs" role="tablist">
+                <button type="button" class="filter-btn active" data-filter="all">전체</button>
+                <button type="button" class="filter-btn" data-filter="wait">답변 대기</button>
+                <button type="button" class="filter-btn" data-filter="active">진행 중</button>
+              </div>
+            </div>
+            <div class="task-list" id="taskList">
           <article class="task-item" data-status="active" data-owner="jyoni" data-key="task_done_proposal_grants">
             <div class="task-top">
               <input type="checkbox" class="task-check" id="task_done_proposal_grants" />
@@ -1441,200 +1793,41 @@
             </div>
           </article>
         </div>
-        <div class="notion-sync-bar" id="notionSyncBar" style="display:none;">
-          <span id="notionSyncText">체크한 항목이 목록에서 정리되었어요.</span>
-          <a href="prompt:대시보드에서 체크한 완료 항목 노션에 저장해 줘." class="action-link">노션에 자동 저장 요청 →</a>
-        </div>
-        </section>
+          </div>
 
-        <!-- Live Conversation & Briefing Archive (PC Sync) -->
-        <section class="panel" id="sec-archive">
-          <div class="panel-head">
-            <h2 class="panel-title">📌 비서실 최근 브리핑 &amp; 자료함 (PC 연동)</h2>
-            <span style="font-size:11px;color:var(--text-muted);font-weight:600;">최근 반영: 12/15 05:30</span>
-          </div>
-          <div class="task-list">
-            <div class="task-item highlight">
-              <div class="task-meta"><span class="badge badge-active">12/15(화) 아침 브리핑</span><span class="badge badge-owner">항목별 정리</span></div>
-              <div class="task-title">오늘(09:00~16:00) 출장 · 인천 흐림(최고 8°C) · 오늘 마감 충북 AI·지스펙</div>
-              <div class="archive-groups">
-                <div class="archive-group">
-                  <div class="archive-group-title">📅 오늘 일정 &amp; 날씨</div>
-                  <ul class="archive-items">
-                    <li class="archive-row"><span class="archive-row-main"><strong>출장 일정</strong> 09:00 ~ 16:00 (모닝콜 반영)</span></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>인천 날씨</strong> 현재 3°C(체감 0°C) · 최저 3°C / 최고 8°C · 흐림(이슬비 49%) · 미세먼지 좋음</span></li>
-                  </ul>
-                </div>
-                <div class="archive-group">
-                  <div class="archive-group-title">⏰ 오늘(~12/15) · 내일(~12/16) 마감</div>
-                  <ul class="archive-items">
-                    <li class="archive-row"><span class="archive-row-main"><strong>충북 AI 미디어 교육 강사</strong><span class="archive-deadline">오늘 ~12/15 17시</span></span><a class="archive-link" href="https://www.cbcon.co.kr/bbs/BoardDetail.do?bbsId=BBSMSTR_000000000001&menuNo=104001000&nttId=218" target="_blank">충북콘텐츠</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>지스펙㈜ Claude Code·생성형 AI 강사</strong><span class="archive-deadline">오늘 ~12/15</span></span><a class="archive-link" href="https://m.jobkorea.co.kr/Recruit/GI_Read/50458335?sc=226" target="_blank">잡코리아</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>군포시 AI 디지털 정보화교육 강사 6명</strong><span class="archive-deadline">내일 ~12/16 18시</span></span><a class="archive-link" href="https://www.gunpo.go.kr/www/selectEminwonView.do?key=3899&notAncmtSeCd=05&not_ancmt_mgt_no=46304" target="_blank">군포시청</a></li>
-                  </ul>
-                </div>
-                <div class="archive-group">
-                  <div class="archive-group-title">💻 신규·진행 중 IT·AI·캔바 강사</div>
-                  <ul class="archive-items">
-                    <li class="archive-row"><span class="archive-row-main"><strong>더휴먼컴퓨터아트아카데미 생성형 AI·캔바·캡컷 강사</strong> (수원)<span class="archive-deadline">~2027/01/03</span></span><a class="archive-link" href="https://www.jobkorea.co.kr/Recruit/GI_Read/50413457?Oem_Code=C900&api=963" target="_blank">잡코리아</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>시사IT아카데미 CANVA 강사</strong> (역삼)<span class="archive-deadline">~12/31</span></span><a class="archive-link" href="https://m.jobkorea.co.kr/Recruit/GI_Read/50395982?sc=640" target="_blank">잡코리아</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>스타트업코드 인공지능 강사</strong> (금천)<span class="archive-deadline">~12/18</span></span><a class="archive-link" href="https://job.incruit.com/entry/jobpost.asp?job=2611180000325" target="_blank">인크루트</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>청라스마트러닝센터 레고 로봇·코딩</strong> (인천 서구)<span class="archive-deadline">~12/30</span></span><a class="archive-link" href="https://www.saramin.co.kr/zf_user/jobs/list/industry?ind_key=60201" target="_blank">사람인</a></li>
-                  </ul>
-                </div>
-                <div class="archive-group">
-                  <div class="archive-group-title">💼 인천 당일지급 단기 알바</div>
-                  <ul class="archive-items">
-                    <li class="archive-row"><span class="archive-row-main"><strong>남동인더스파크역 마스크팩 좌식 포장</strong> (시급 11,000원·당일지급)<span class="archive-deadline">상시</span></span><a class="archive-link" href="https://www.albamon.com/jobs/detail/120739421?logpath=7&sc=524" target="_blank">알바몬</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>호구포역 화장품 단순포장</strong> (시급 10,320원·당일지급)<span class="archive-deadline">15일부터</span></span><a class="archive-link" href="https://jobs.daangn.com/job-posts/14%EC%9D%BC%EB%B6%80%ED%84%B0-%EB%8B%B9%EC%9D%BC%EC%A7%80%EA%B8%89-%ED%99%94%EC%9E%A5%ED%92%88-%EB%8B%A8%EC%88%9C%ED%8F%AC%EC%9E%A5-d5etr77pbfe7" target="_blank">당근알바</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>서구 석남동 에센스 포장</strong> (일급 82,560원·당일지급)<span class="archive-deadline">~12/25</span></span><a class="archive-link" href="https://www.albamon.com/jobs/detail/120750432?logpath=1&productCount=2&sc=508&searchKeyword=%EC%9E%A5%EB%85%84&searchRow=3" target="_blank">알바몬</a></li>
-                  </ul>
-                </div>
-                <div class="archive-group">
-                  <div class="archive-group-title">🏛️ 소상공인·여성기업 지원사업</div>
-                  <ul class="archive-items">
-                    <li class="archive-row"><span class="archive-row-main"><strong>소상공인 경영안정 바우처 지원사업</strong><span class="archive-deadline">~12/18</span></span><a class="archive-link" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117908" target="_blank">기업마당</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>인천 1인 자영업자 고용보험료 지원</strong><span class="archive-deadline">~12/18</span></span><a class="archive-link" href="https://www.icsp.or.kr/main/bsns/ancm/view.do?bsns_ancm_sn=112" target="_blank">성장대로</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>2026년 여성기업 육성사업</strong><span class="archive-deadline">~12/31</span></span><a class="archive-link" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118204" target="_blank">기업마당</a></li>
-                  </ul>
-                </div>
-              </div>
+          <div class="todo-group" id="todoGmail">
+            <div class="todo-group-head">
+              <span class="todo-group-title">📧 Gmail 체크</span>
+              <span class="badge badge-done">연결됨</span>
             </div>
-            <div class="task-item">
-              <div class="task-meta"><span class="badge badge-active">12/14(월) 오전 8시 취업·사업 링크</span></div>
-              <div class="task-title">보육교사·인천 단기 알바 · 강사 · 소상공인 지원</div>
-              <div class="archive-groups">
-                <div class="archive-group">
-                  <div class="archive-group-title">👶 인천 보육교사·연장반</div>
-                  <ul class="archive-items">
-                    <li class="archive-row"><span class="archive-row-main"><strong>국공립송도센트럴시티어린이집 대체교사</strong><span class="archive-deadline">~12/31</span></span><a class="archive-link" href="https://job.ibabynews.com/j16978" target="_blank">베이비뉴스</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>국공립풍경채산들바람어린이집 연장반</strong><span class="archive-deadline">~12/31</span></span><a class="archive-link" href="https://job.ibabynews.com/j14766" target="_blank">베이비뉴스</a></li>
-                  </ul>
-                </div>
-                <div class="archive-group">
-                  <div class="archive-group-title">💻 강사·단기 참고</div>
-                  <ul class="archive-items">
-                    <li class="archive-row"><span class="archive-row-main"><strong>㈜와이즈교육 생성형 AI·코딩</strong> (시급 4만)<span class="archive-deadline">상시</span></span><a class="archive-link" href="https://www.albamon.com/jobs/detail/120718055?logpath=16&sc=532" target="_blank">알바몬</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>갈산역 5일단기 조립</strong> (총 71만+)<span class="archive-deadline">~12/25</span></span><a class="archive-link" href="https://www.albamon.com/jobs/detail/120741434?logpath=11&productCount=2&sc=525" target="_blank">알바몬</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>코리아파트너즈 톡선물하기 10시-4시</strong> (재택가능)<span class="archive-deadline">~12/18</span></span><a class="archive-link" href="https://www.albamon.com/jobs/detail/120715982?logpath=7&productCount=1&sc=524" target="_blank">알바몬</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div class="task-item">
-              <div class="task-meta"><span class="badge badge-active">2027·내년 목표 · 명문 대학원 (유아교육·아동학)</span></div>
-              <div class="task-title">연세대·이화여대·중앙대·서울대·숙명여대 (교육행정 석사 보유 기준)</div>
-              <div class="archive-groups">
-                <div class="archive-group">
-                  <div class="archive-group-title">🎓 학교별 지원 조건</div>
-                  <ul class="archive-items">
-                    <li class="archive-row"><span class="archive-row-main"><strong>연세대</strong> ① 교육대학원 유아교육(야간 석사, 타전공 가능) · ② 일반대학원 아동·가족학과(석·박사, 2027 후기 4/6~4/13 접수)</span><a class="archive-link" href="https://graduate.yonsei.ac.kr/graduate/admission/general_fall_schedule.do" target="_blank">후기 일정</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>이화여대</strong> 일반대학원 유아교육학과(석·박사) &amp; 교육대학원 유아교육(야간) · 전공 무관 지원 가능</span><a class="archive-link" href="https://graduate.ewha.ac.kr/graduate/depart/info.do" target="_blank">학과 안내</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>중앙대</strong> 일반대학원 유아교육학과·아동청소년학과(석·박사) · 전공 무관 · 대면면접</span><a class="archive-link" href="https://graduate.cau.ac.kr/" target="_blank">대학원 홈</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>서울대</strong> 일반대학원 아동가족학과(석·박사) · 개정 TEPS 327 / TOEFL iBT 96 이상 필수</span><a class="archive-link" href="https://childfamily.snu.ac.kr/" target="_blank">학과 홈</a></li>
-                    <li class="archive-row"><span class="archive-row-main"><strong>숙명여대</strong> 교육대학원 유아교육(야간 석사) · 타전공 재교육과정 가능</span><a class="archive-link" href="https://ed.sookmyung.ac.kr/" target="_blank">교육대학원</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div class="task-item">
-              <div class="task-meta"><span class="badge badge-active">2027 대학원 진학 (유아교육·아동학)</span></div>
-              <div class="task-title">지금 지원 가능 대학원 &amp; 2027 후기 일정 (교육행정 석사 보유 기준)</div>
-              <p class="task-desc">• <strong>한양사이버대 일반대학원 아동학과 (석·박사)</strong> 100% 온라인 · 비전공 지원 가능 · <strong>~12/11 21:00 마감</strong> (화상면접 12/19~20, 석사 395만/박사 445만) · <a href="https://gsgo.hycu.ac.kr/comm/board/user/fb2b861a1a8425900f5d9b3c90957462/index.do" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>가톨릭대 일반대학원 유아교육전공 (부천)</strong> 전기 2차 <strong>12/1~12/13 24:00 접수</strong> (서류 ~12/14, 전형 12/22) · <a href="https://gs.catholic.ac.kr/gs/graduate/notice.do?mode=view&articleNo=277965" target="_blank" style="color:var(--gold);font-weight:600;">모집요강</a><br>• <strong>강남대 일반대학원 유아교육전공 (용인·Zoom면접)</strong> 추가모집 <strong>12/14~12/21</strong> (박사는 원장·설립자 자격 확인 필요) · <a href="https://grd.kangnam.ac.kr/" target="_blank" style="color:var(--gold);font-weight:600;">대학원 홈</a><br>• <strong>안양대 대학원 유아교육전공 (안양)</strong> 2차 <strong>12/21~1/5</strong> (석·박사) · <a href="https://www.anyang.ac.kr/" target="_blank" style="color:var(--gold);font-weight:600;">안내 보기</a><br>• <strong>인천대·인하대·가천대·방통대 (2027 후기 · 9월 입학)</strong> 전기(3월 입학)는 11월 마감 · 후기 <strong>내년 4~5월 접수</strong> 예정 (인천대 교육대학원 유아교육 야간 약 289만 원 / 방통대 유아교육은 유치원교사 자격증 필요)</p>
-            </div>
-            <div class="task-item">
-              <div class="task-meta"><span class="badge badge-done">무료 AI·IT 교육 강의</span></div>
-              <div class="task-title">자격증 없이 듣는 무료 AI·IT 강의 (수료증 포함)</div>
-              <p class="task-desc">• <strong>경기도 지식(GSEEK)</strong> AI·엑셀 업무 자동화 / 클로드·Gemini 특강 (수료증) · <a href="https://www.gseek.kr/" target="_blank" style="color:var(--gold);font-weight:600;">바로가기</a><br>• <strong>인천 AI디지털배움터</strong> 캡컷·브루·캔바·유튜브·AI 자동화 (~12/11 무료) · <a href="https://ablearn.kr/Incheon_AI" target="_blank" style="color:var(--gold);font-weight:600;">신청하기</a><br>• <strong>K-MOOC</strong> 대학·기관 AI/디지털 무료 강좌 + 공식 이수증 · <a href="https://www.kmooc.kr/" target="_blank" style="color:var(--gold);font-weight:600;">바로가기</a><br>• <strong>네이버 부스트코스</strong> AI 입문·제안서·파이썬 무료 · <a href="https://www.boostcourse.org/" target="_blank" style="color:var(--gold);font-weight:600;">바로가기</a> · <strong>MS Learn AI</strong> <a href="https://learn.microsoft.com/" target="_blank" style="color:var(--gold);font-weight:600;">바로가기</a> · <strong>OpenAI Academy</strong> <a href="https://academy.openai.com/" target="_blank" style="color:var(--gold);font-weight:600;">바로가기</a></p>
-            </div>
-            <div class="task-item">
-              <div class="task-meta"><span class="badge badge-wait">IT·컴퓨터·AI 자격증 일정</span></div>
-              <div class="task-title">강사 공고 우대 국가공인 · AI 자격증 접수 일정</div>
-              <p class="task-desc">• <strong>ITQ (국가공인 · 한글/엑셀/파포)</strong> 내일 <strong>12/3 10:00~12/9 접수</strong> (시험 1/9) · <a href="https://license.kpc.or.kr/nasec/rceptexmncnfirm/orgrcept/selectItemfx.do" target="_blank" style="color:var(--gold);font-weight:600;">KPC 접수</a><br>• <strong>SW코딩자격 · AI-POT(AI프롬프트)</strong> 내일 <strong>12/3 10:00~12/9 접수</strong> (시험 1/9) · <a href="https://license.kpc.or.kr/" target="_blank" style="color:var(--gold);font-weight:600;">KPC 보기</a><br>• <strong>GTQ / GTQi (국가공인 · 포토샵/일러)</strong> 12/23~12/30 접수 (시험 1/23) · 2027년 <strong>ITQ-AI·GTQ-AI</strong> 확대<br>• <strong>AICE Basic(노코딩) / Associate(파이썬·국가공인)</strong> <strong>~12/11 접수중</strong> (시험 12/18~19 온라인) · <a href="https://aice.study" target="_blank" style="color:var(--gold);font-weight:600;">AICE 신청</a></p>
-            </div>
-            <div class="task-item">
-              <div class="task-meta"><span class="badge badge-done">강사은행 등록처 (연중 상시)</span></div>
-              <div class="task-title">인천·서울·경기 지자체 강사은행(강사풀)</div>
-              <p class="task-desc">• <strong>인천인재평생교육진흥원 다모아정보망</strong> (인천 통합 강사등록) · <a href="https://itle.or.kr/user/content.do?sq=45" target="_blank" style="color:var(--gold);font-weight:600;">신청하기</a><br>• <strong>인천 남동구 평생학습 강사은행</strong> (연중모집 · 프로그램요약서 1부) · <a href="https://www.namdong.go.kr/lll/network/teacher.jsp" target="_blank" style="color:var(--gold);font-weight:600;">안내 보기</a><br>• <strong>인천 서해구 평생학습관 강사은행</strong> · <a href="https://www.seo.incheon.kr/open_content/anyedu/notice/teacher.jsp" target="_blank" style="color:var(--gold);font-weight:600;">목록 보기</a><br>• <strong>경기도 평생학습포털 GSEEK 도민 온라인강사</strong> · <a href="https://www.ggdnewlearning.kr/user/resoltutor/list" target="_blank" style="color:var(--gold);font-weight:600;">안내 보기</a><br>• <strong>성남시 배움숲 강사뱅크</strong> (연중 온라인) · <a href="https://learning.seongnam.go.kr/index.do?menu_id=00003234" target="_blank" style="color:var(--gold);font-weight:600;">신청 안내</a> · <strong>군포시</strong> <a href="https://infoedu.gunpo.go.kr/portal/contents.do?key=1008302" target="_blank" style="color:var(--gold);font-weight:600;">안내</a><br>• <strong>서울 강동구 강사은행</strong> (누구나배움학교 2시간 5만 원 지원) · <a href="https://lll.gangdong.go.kr/network/Bank.do?menucode=90" target="_blank" style="color:var(--gold);font-weight:600;">안내 보기</a><br>• <strong>서초구</strong> <a href="https://www.seocho.go.kr/site/seocho/ex/teacher/teacher.do" target="_blank" style="color:var(--gold);font-weight:600;">강사뱅크</a> · <strong>관악구</strong> <a href="https://www.gwanak.go.kr/site/edu/ex/bbs/List.do?cbIdx=287" target="_blank" style="color:var(--gold);font-weight:600;">등록 안내</a></p>
-            </div>
-            <div class="task-item">
-              <div class="task-meta"><span class="badge badge-active">방과후·유치원·컴퓨터·코딩 (4차 6곳)</span></div>
-              <div class="task-title">영유아·방과후 컴퓨터·코딩 &amp; 12~2월 겨울방학 특강</div>
-              <p class="task-desc">• <strong>서울남부교육지원청 26개 공립유치원</strong> 방학 중 에듀케어 80명 (12/21~2/26, 시급 12,570원, <strong>~12/3 08:00 마감</strong>) · <a href="https://gangsalimi.com/postings/e95b2903-3af3-4dcc-9fdf-0aca2cda8740" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>광명 연서초</strong> 방과후·돌봄 컴퓨터 강사 (시급 4만, ~12/7 이메일) · <a href="https://gangsalimi.com/postings/94c5ebca-bd3f-49ba-9a4a-36fdef8342f6" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>의정부 회룡초</strong> 방과후 컴퓨터·로봇과학 강사 (~12/8 이메일) · <a href="https://gangsalimi.com/postings/098ee080-b2bd-45cc-8d98-561b75642c5d" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>복사초병설유치원(경기)</strong> 방과후 특성화 코딩·유아음악·영어 강사 · <a href="https://gangsalimi.com/postings/0f79b2af-20f6-4b82-a6aa-205060d887ad" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>청평초 겨울방학특강</strong> 코딩·로봇과학 (1월 단기, 차시당 4만, ~12/8) · <a href="https://gangsalimi.com/postings/46e6308a-58f6-4f2a-a790-977ba1787bdf" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>시흥 신천초(컴퓨터 ~12/4) 외 시흥·수원 교육청 공고 모음</strong> · <a href="https://schooljob.site/feed/gyeonggi/siheung-si" target="_blank" style="color:var(--gold);font-weight:600;">시흥 모음 보기</a></p>
-            </div>
-            <div class="task-item">
-              <div class="task-meta"><span class="badge badge-active">서울·경기·재택 강사 (3차 5곳)</span></div>
-              <div class="task-title">오늘 설명회·대기업·수원·고양·노원 추가 공고</div>
-              <p class="task-desc">• <strong>피직박스 오늘(12/2) 밤 8시 온라인 설명회</strong> 강사 등록 후 이메일(Physicbox.ai@gmail.com) 참석 신청 · <a href="https://www.physicbox.com/notice/ai-expert-partner-day-1202" target="_blank" style="color:var(--gold);font-weight:600;">안내 보기</a><br>• <strong>에이블런 대기업 출강 AI 파트너 강사</strong> (마포·온라인, ~12/6, 교육비 20만/수료 시 15만 환급) · <a href="https://onoffmix.com/event/354339" target="_blank" style="color:var(--gold);font-weight:600;">신청 보기</a><br>• <strong>서울 수락노인종합복지관</strong> 2027 강사 45명 (노원구, 시급 3.5만, ~12/8) · <a href="https://gangsalimi.com/postings/52fcf45c-062a-43f0-91ff-fea374b664ee" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>수원 영통종합사회복지관</strong> 성인 평생교육 강사 (수원, ~12/15) · <a href="https://gangsalimi.com/postings/6a0e45cb-b35a-4a50-b1e5-d527ad2d0687" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>고양시 평생학습포털 강사은행</strong> 상시 등록 (관내 기관 직접 섭외) · <a href="https://www.goyang.go.kr/edu/M000074/S001/fw/bbs/board/00001/view.do?bbs_seq=6270" target="_blank" style="color:var(--gold);font-weight:600;">안내 보기</a></p>
-            </div>
-            <div class="task-item">
-              <div class="task-meta"><span class="badge badge-active">서울·경기·재택 강사 (2차 5곳)</span></div>
-              <div class="task-title">추가 발굴 서울·경기·재택 강사 공고</div>
-              <p class="task-desc">• <strong>김포시노인종합복지관</strong> 정보화교육 등 61개 강좌 (시급 3.5만, ~12/12 이메일) · <a href="https://gimposenior.org/bbs/board.php?bo_table=0502&wr_id=1221" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>성남 도촌종합사회복지관</strong> 평생학습·시니어스쿨 강사 (경기 성남) · <a href="https://learning.seongnam.go.kr/index.do?bbsAttrbCode=BBSA03&bbsId=BBS_00029&bbsTyCode=BBST03&menu_id=00003220&menu_link=%2Ficms%2Fbbs%2FselectBoardArticle.do&nttId=9553" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>크레버스 씨큐브코딩 평촌</strong> AI·코딩 파트 강사 (경기 안양, ~12/19) · <a href="https://zighang.com/recruitment/20b97437-3205-47a8-9e75-5b13447bd049" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>팀스파르타 내일배움캠프</strong> 온라인(재택) 튜터 (오전/오후/저녁 선택, ~12/20) · <a href="https://www.i-boss.co.kr/ab-2795-7823" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>애드인에듀</strong> AI·LLM 훈련교강사/퍼실리테이터 (서울, ~12/31) · <a href="https://zighang.com/recruitment/49979fb2-df8f-4247-90b3-3a8402b8f40d" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a></p>
-            </div>
-            <div class="task-item">
-              <div class="task-meta"><span class="badge badge-active">서울·경기·재택 강사 (1차)</span></div>
-              <div class="task-title">서울·경기·온라인 AI/디지털 강사 모집 5곳</div>
-              <p class="task-desc">• <strong>피직박스</strong> AI 교육 강사 (온·오프라인/프리랜서, 상시) · <a href="https://www.physicbox.com/notice/ai-instructor-recruitment" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>남양주시 평생학습센터</strong> 2027 교육강사 (경기, 12/2~12/8 이메일) · <a href="https://www.nyj.go.kr/www/selectBbsNttView.do?bbsNo=67&key=2497&nttNo=551961" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>서울 강동도서관</strong> 평생학습교실 강사 (서울, ~12/4) · <a href="https://gdlib.sen.go.kr/gdlib/board/view.do?board_idx=1761410&manage_idx=52&menu_idx=25" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>선정시니어센터</strong> IT디지털 스마트폰 강사 (서울 강남) · <a href="https://sjsenior.or.kr/bbs/board.php?bo_table=notice&wr_id=72" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• <strong>스타트업코드</strong> 인공지능 IT 강사 (동대문·온/오프라인 프리랜서, ~12/15) · <a href="https://bebee.com/kr/jobs/it--techmap_kr_55576198" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a></p>
-            </div>
-            <div class="task-item">
-              <div class="task-meta"><span class="badge badge-active">12~2월 단기 알바</span></div>
-              <div class="task-title">인천·온라인 단기 알바 4곳</div>
-              <p class="task-desc">• 인천 부평구 새다인어린이집 (2월까지 단기 대체교사, ~12/11) · <a href="https://job.ibabynews.com/j11354" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• 인천 남동구 남동상회 (전시판매장 기간제, 시급 12,630원, ~12/4) · <a href="https://incheonzine.com/6908" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• 재택 이빗 한국어 AI 음성 평가 (시급 25,000원, ~12/19) · <a href="https://zighang.com/recruitment/83936483-c71f-48ac-a94d-7075c65d8f85" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• 재택 Invisible Tech AI 트레이너 ($6~$65/hr, ~12/13) · <a href="https://applypick.com/companies/inv/jobs/language-alignment-resource-partner-korean-freelance-ai-trainer-project-invisible-technologies" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a></p>
-            </div>
-            <div class="task-item">
-              <div class="task-meta"><span class="badge badge-wait">사업지원금 · 강사 채용</span></div>
-              <div class="task-title">마감 임박 지원사업 &amp; 강사 공고</div>
-              <p class="task-desc">• 인천 1인 창조기업 지원센터 입주 (월 5.5만 원·멘토링, ~12/4) · <a href="https://thevc.kr/grants/2f957004f6e8e68953f69725" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• 소상공인 온라인 홍보 지원사업 (검색·배너 광고, ~12/10) · <a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128188" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• 부평구 e-배움터 정보화교육 외래 강사 (12/2~12/8 접수) · <a href="https://www.incheon.go.kr/IC010101/view?nttNo=2046377" target="_blank" style="color:var(--gold);font-weight:600;">공고 보기</a><br>• 여주시평생학습관 AI·캔바 강사 (~12/4) · <a href="https://www.thesegye.com/news/view/1065612307461736" target="_blank" style="color:var(--gold);font-weight:600;">기사 보기</a></p>
-            </div>
-            <div class="task-item">
-              <div class="task-meta"><span class="badge badge-active">부동산 업로드</span></div>
-              <div class="task-title">현재 집 매물 업로드 준비 체크리스트</div>
-              <p class="task-desc">거래 형태(전세/월세/매매)·희망가, 평수(방/욕실 수)·층수·입주 가능일, 거실·주방·방·욕실·외관 사진 5~7장을 채팅에 올려 주시면 소개글과 조건표를 바로 만들어 드립니다.</p>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- Right: Visual Calendar + Today's Recommended Checkboxes + Notion Links -->
-      <div class="side-stack">
-        <!-- Today's Recommended Tasks with Checkboxes -->
-        <section class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">✨ 오늘의 비서실 추천 업무</h2>
-          </div>
-          <div class="task-list" id="recList">
-            <label class="task-item" data-status="active" style="cursor:pointer;">
+            <p class="panel-sub-note">조은쌤 Gmail · 권한 설정상 요청하실 때만 메일함을 열어 확인해요. 버튼을 누르면 바로 읽고 요약해 올려 둡니다.</p>
+            <div class="task-list" id="gmailList">
+            <label class="task-item" style="cursor:pointer;">
               <div class="task-top">
-                <input type="checkbox" class="task-check rec-check" id="rec_done_1" />
+                <input type="checkbox" class="task-check" id="gmail_chk_today" />
                 <div class="task-body">
-                  <div class="task-meta"><span class="badge badge-active">오늘·내일 마감</span></div>
-                  <div class="task-title">충북 AI 미디어 강사(오늘 ~17시) &amp; 군포시 AI 강사(내일 ~18시) 지원 여부 결정하기</div>
+                  <div class="task-title">오늘 온 중요 · 안 읽은 메일 확인</div>
+                  <div class="task-actions" style="margin-top:6px;">
+                    <a href="prompt:오늘 내 지메일(조은쌤 Gmail) 안 읽은 중요 메일 확인해서 대시보드에 올려 줘." class="action-link">지금 메일 확인 →</a>
+                  </div>
                 </div>
               </div>
             </label>
-            <label class="task-item" data-status="active" style="cursor:pointer;">
+            <label class="task-item" style="cursor:pointer;">
               <div class="task-top">
-                <input type="checkbox" class="task-check rec-check" id="rec_done_2" />
+                <input type="checkbox" class="task-check" id="gmail_chk_work" />
                 <div class="task-body">
-                  <div class="task-meta"><span class="badge badge-active">내일 강의 · 지원금</span></div>
-                  <div class="task-title">내일(12/16 21시) 캔바 AI 강의 교안 점검 &amp; 소상공인 바우처·고용보험료 지원(~12/18) 확인하기</div>
-                </div>
-              </div>
-            </label>
-            <label class="task-item" data-status="active" style="cursor:pointer;">
-              <div class="task-top">
-                <input type="checkbox" class="task-check rec-check" id="rec_done_3" />
-                <div class="task-body">
-                  <div class="task-meta"><span class="badge badge-active">단기 알바 · 토익</span></div>
-                  <div class="task-title">남동구·석남동 당일지급 단기 알바 확인 &amp; 토익 RC Set 3(26문항) 풀기</div>
+                  <div class="task-title">강의 섭외 · 채용 · 지원사업 회신 메일만 추리기</div>
+                  <div class="task-actions" style="margin-top:6px;">
+                    <a href="prompt:지메일에서 강의 섭외나 채용, 지원사업 관련 메일만 찾아서 정리해 줘." class="action-link">강의·채용 메일 찾기 →</a>
+                  </div>
                 </div>
               </div>
             </label>
           </div>
+          </div>
         </section>
 
-        <!-- Visual Calendar (Dec 2026) -->
         <section class="panel" id="sec-calendar">
           <div class="panel-head">
             <h2 class="panel-title">📅 2026년 12월 캘린더</h2>
@@ -1684,42 +1877,6 @@
           </div>
         </section>
 
-        <!-- Gmail Check Panel -->
-        <section class="panel" id="sec-gmail">
-          <div class="panel-head">
-            <h2 class="panel-title">📧 내 Gmail 체크 공간</h2>
-            <span class="badge badge-done">연결됨</span>
-          </div>
-          <p class="task-desc" style="margin-bottom:10px;">
-            <strong>조은쌤 Gmail</strong> · 현재 권한 설정상 조은쌤이 요청하실 때만 메일함을 열어 확인해요. 아래 버튼 누르시면 바로 읽고 여기에 요약해 올려 둡니다.
-          </p>
-          <div class="task-list">
-            <label class="task-item" style="cursor:pointer;">
-              <div class="task-top">
-                <input type="checkbox" class="task-check" id="gmail_chk_today" />
-                <div class="task-body">
-                  <div class="task-title">오늘 온 중요 · 안 읽은 메일 확인</div>
-                  <div class="task-actions" style="margin-top:6px;">
-                    <a href="prompt:오늘 내 지메일(조은쌤 Gmail) 안 읽은 중요 메일 확인해서 대시보드에 올려 줘." class="action-link">지금 메일 확인 →</a>
-                  </div>
-                </div>
-              </div>
-            </label>
-            <label class="task-item" style="cursor:pointer;">
-              <div class="task-top">
-                <input type="checkbox" class="task-check" id="gmail_chk_work" />
-                <div class="task-body">
-                  <div class="task-title">강의 섭외 · 채용 · 지원사업 회신 메일만 추리기</div>
-                  <div class="task-actions" style="margin-top:6px;">
-                    <a href="prompt:지메일에서 강의 섭외나 채용, 지원사업 관련 메일만 찾아서 정리해 줘." class="action-link">강의·채용 메일 찾기 →</a>
-                  </div>
-                </div>
-              </div>
-            </label>
-          </div>
-        </section>
-
-        <!-- Custom Favorite Sites Panel -->
         <section class="panel" id="sec-bookmarks">
           <div class="panel-head">
             <h2 class="panel-title">🔗 자주 가는 사이트 바로가기</h2>
@@ -1740,7 +1897,6 @@
           </p>
         </section>
 
-        <!-- Notion & Quick Actions -->
         <section class="panel" id="sec-notion">
           <div class="panel-head">
             <h2 class="panel-title">🗂️ 노션 워크스페이스 바로가기</h2>
@@ -1768,9 +1924,9 @@
   <script>
     (function () {
       const speeches = {
-        jyoni: "<strong>수석 비서 죠니:</strong> 조은님, 오늘 캘린더 일정은 비어 있어요! 칠순잔치 예약이랑 전세 조건만 정해 주시면 바로 움직일게요.",
+        jyoni: "<strong>수석 비서 죠니:</strong> 조은쌤, 왼쪽엔 오늘 매일 소식과 체크하신 항목, 오른쪽엔 미체크 할 일을 모아 두었어요. 체크하면 왼쪽으로 옮겨져요!",
         blackcat: "<strong>서브 비서 까망이 (검정 고양이):</strong> 야옹~ 아침 브리핑부터 밤 9시 운동·청소·독서·SNS 체크까지 노션 장부에 빈틈없이 적고 있어요!",
-        tigercat: "<strong>서브 비서 호랑이 (호랑이무늬 고양이):</strong> 오늘 12/2 접수 시작한 부평구 e-배움터 공고랑 인천 서구 전세 매물, 영어 10문장까지 제가 다 쥐고 대기 중이에요!"
+        tigercat: "<strong>서브 비서 호랑이 (호랑이무늬 고양이):</strong> 오늘 마감인 충북 AI 강사랑 내일 군포시 AI 강사, 인천 서구 전세 매물, 영어 10문장까지 제가 다 쥐고 대기 중이에요!"
       };
 
       const speechBox = document.getElementById("speechBox");
@@ -1809,8 +1965,11 @@
           btn.classList.toggle("active", btn.dataset.filter === filter);
         });
         taskItems.forEach(function (item) {
-          const isDone = item.classList.contains("is-done");
-          const status = isDone ? "done" : item.dataset.status;
+          if (item.parentElement !== taskListEl) {
+            item.style.display = "";
+            return;
+          }
+          const status = item.dataset.status || "active";
           const show = filter === "all" || status === filter;
           item.style.display = show ? "" : "none";
         });
@@ -1823,10 +1982,17 @@
       });
 
       // Update KPI counters
+      const taskListEl = document.getElementById("taskList");
+      const routineRing = document.getElementById("routineRing");
+      const routinePct = document.getElementById("routinePct");
+      const routineSummaryText = document.getElementById("routineSummaryText");
+      const kpiDoneNote = document.getElementById("kpiDoneNote");
+
       function updateKPIs() {
         let openTasks = 0;
         taskItems.forEach(function (item) {
-          if (!item.classList.contains("is-done")) openTasks++;
+          const cb = item.querySelector(".task-check");
+          if (!cb || !cb.checked) openTasks++;
         });
         document.getElementById("kpiActive").textContent = openTasks + "건";
 
@@ -1835,7 +2001,69 @@
         routineChecks.forEach(function (cb) {
           if (cb.checked) doneRoutines++;
         });
-        document.getElementById("kpiRoutine").textContent = doneRoutines + " / " + routineChecks.length;
+        const totalRoutines = routineChecks.length || 7;
+        document.getElementById("kpiRoutine").textContent = doneRoutines + " / " + totalRoutines;
+
+        const pct = Math.round((doneRoutines / totalRoutines) * 100);
+        if (routineRing) routineRing.setAttribute("stroke-dashoffset", String(119.38 * (1 - pct / 100)));
+        if (routinePct) routinePct.textContent = pct + "%";
+        if (routineSummaryText) {
+          routineSummaryText.textContent = "오늘 " + totalRoutines + "개 루틴 중 " + doneRoutines + "개 완료 · 누르면 바로 체크돼요";
+        }
+      }
+
+      // ==== ✅ 체크한 항목 / 📌 미체크 할 일 분리 ====
+      const doneListEl = document.getElementById("doneList");
+      const doneEmptyEl = document.getElementById("doneEmpty");
+      const doneCountEl = document.getElementById("doneCount");
+      const todoCountEl = document.getElementById("todoCount");
+      const notionBar = document.getElementById("notionSyncBar");
+      const bucketEntries = [];
+
+      [["recList", "오늘의 추천"], ["taskList", "진행 안건"], ["gmailList", "Gmail"]].forEach(function (pair) {
+        const listEl = document.getElementById(pair[0]);
+        if (!listEl) return;
+        Array.prototype.forEach.call(listEl.querySelectorAll(".task-item"), function (card, idx) {
+          const cb = card.querySelector(".task-check");
+          if (!cb || cb.classList.contains("routine-check")) return;
+          card.dataset.origOrder = String(idx);
+          bucketEntries.push({ card: card, cb: cb, home: listEl, src: pair[1], order: idx });
+        });
+      });
+
+      function syncBuckets(freshCb) {
+        let done = 0;
+        let todo = 0;
+        bucketEntries.forEach(function (entry) {
+          const target = entry.cb.checked ? doneListEl : entry.home;
+          if (entry.card.parentElement !== target) {
+            if (target === doneListEl) {
+              entry.card.dataset.src = entry.src;
+              doneListEl.insertBefore(entry.card, doneListEl.firstChild);
+              if (freshCb === entry.cb) {
+                entry.card.classList.add("is-fresh");
+                setTimeout(function () { entry.card.classList.remove("is-fresh"); }, 850);
+              }
+            } else {
+              delete entry.card.dataset.src;
+              let before = null;
+              Array.prototype.forEach.call(entry.home.children, function (sib) {
+                if (before || !sib.classList || !sib.classList.contains("task-item")) return;
+                if (Number(sib.dataset.origOrder || 0) > entry.order) before = sib;
+              });
+              entry.home.insertBefore(entry.card, before);
+              entry.card.style.display = "";
+            }
+          }
+          if (entry.cb.checked) done++;
+          else todo++;
+        });
+        if (doneCountEl) doneCountEl.textContent = done + "개 완료";
+        if (todoCountEl) todoCountEl.textContent = todo + "개 남음";
+        if (doneEmptyEl) doneEmptyEl.style.display = done ? "none" : "block";
+        if (notionBar) notionBar.style.display = done ? "flex" : "none";
+        if (kpiDoneNote) kpiDoneNote.textContent = "오늘 " + done + "개 체크 완료";
+        applyFilter(currentFilter);
       }
 
       // Restore & bind task checkboxes (each item has its own localStorage key)
@@ -1858,9 +2086,9 @@
           } catch (e) {}
           if (card) {
             card.classList.toggle("is-done", cb.checked);
-            applyFilter(currentFilter);
           }
           updateKPIs();
+          syncBuckets(cb);
         });
       });
 
@@ -1869,6 +2097,7 @@
         if (lastCast && speeches[lastCast]) selectCast(lastCast);
       } catch (e) {}
 
+      syncBuckets();
       updateKPIs();
 
       // Custom Favorite Sites (localStorage)
