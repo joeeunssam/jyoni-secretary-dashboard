@@ -1112,6 +1112,30 @@
 
     .archive-more > .task-list { margin: 8px 0 6px; }
 
+    .archive-fold {
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(181, 137, 68, 0.16);
+      padding: 2px 10px 6px;
+    }
+
+    .archive-fold > summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      padding: 8px 2px;
+      list-style: none;
+    }
+
+    .archive-fold > summary::-webkit-details-marker { display: none; }
+
+    .archive-fold > summary::after { content: " ▾"; }
+
+    .archive-fold[open] > summary::after { content: " ▴"; }
+
+    .archive-fold > .archive-group { margin-top: 6px; }
+
     @media (max-width: 540px) {
       .office-scene {
         aspect-ratio: auto;
@@ -1410,7 +1434,9 @@
                     <li class="archive-row"><span class="archive-row-main"><strong>군포시 AI 디지털 정보화교육 강사 6명</strong><span class="archive-deadline">내일 ~12/16 18시</span></span><a class="archive-link" href="https://www.gunpo.go.kr/www/selectEminwonView.do?key=3899&notAncmtSeCd=05&not_ancmt_mgt_no=46304" target="_blank">군포시청</a></li>
                   </ul>
                 </div>
-                <div class="archive-group">
+                <details class="archive-fold">
+                  <summary>강사 공고 · 단기 알바 · 지원사업 더 보기 (3묶음)</summary>
+<div class="archive-group">
                   <div class="archive-group-title">💻 신규·진행 중 IT·AI·캔바 강사</div>
                   <ul class="archive-items">
                     <li class="archive-row"><span class="archive-row-main"><strong>더휴먼컴퓨터아트아카데미 생성형 AI·캔바·캡컷 강사</strong> (수원)<span class="archive-deadline">~2027/01/03</span></span><a class="archive-link" href="https://www.jobkorea.co.kr/Recruit/GI_Read/50413457?Oem_Code=C900&api=963" target="_blank">잡코리아</a></li>
@@ -1435,6 +1461,8 @@
                     <li class="archive-row"><span class="archive-row-main"><strong>2026년 여성기업 육성사업</strong><span class="archive-deadline">~12/31</span></span><a class="archive-link" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118204" target="_blank">기업마당</a></li>
                   </ul>
                 </div>
+                </details>
+
               </div>
             </div>
 
